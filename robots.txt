@@ -4,4 +4,4 @@ Disallow: /docs/
 Disallow: /thanks.html
 
 # TODO(domain): replace with the live domain
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://shreeradhesteels.in/sitemap.xml

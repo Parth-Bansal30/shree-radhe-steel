@@ -2,6 +2,7 @@
    compare, product details and the enquiry list that feeds WhatsApp, email and the form.
    The list is stored only in this browser (localStorage) until the visitor clears it. */
 import { GRADES, FAMILIES, PROPS, ELEMENTS, EL_ORDER, EL_MAX, nominal, fmtRange, gradeByCode } from './grades.js';
+import { t as tr } from './i18n.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,7 +15,7 @@ const EL_COLOR = {
 };
 const FILTER_ELS = ['Cr', 'Ni', 'Mo', 'V', 'W', 'Co'];
 const FORM_LABEL = { round: 'Round bar', square: 'Square bar', flat: 'Flat', block: 'Block', plate: 'Plate', other: 'Other section' };
-const FORM_PRODUCT = { round: 'Round bars', square: 'Square bars', flat: 'Flats', block: 'Square blocks', plate: 'Alloy steel plates', other: 'Other / not sure' };
+const FORM_PRODUCT = { round: 'Round bars', square: 'Square bars', flat: 'Flats', block: 'Square & steel blocks', plate: 'Alloy steel plates', other: 'Other / not sure' };
 
 /* VERIFY: product detail content. "Related grades" are links into the reference library, not stock. */
 const TELL = {
@@ -32,7 +33,7 @@ const PRODUCTS = {
   rounds: { name: 'Round bars', option: 'Round bars', forms: ['Round'], fams: ['carbon', 'alloy', 'case', 'bearing', 'tool', 'stainless'], grades: ['EN8', 'EN19', 'EN24', 'EN353', 'EN31', 'D2', 'H13', 'SS 304', 'SS 316'], tell: 'round' },
   bars: { name: 'Bars', option: 'Bars', forms: ['Round', 'Square', 'Flat'], fams: ['carbon', 'alloy', 'case'], grades: ['EN1A', 'EN8', 'EN19', '20MnCr5', 'SAE 8620'], tell: 'any' },
   squares: { name: 'Square bars', option: 'Square bars', forms: ['Square'], fams: ['carbon', 'alloy', 'tool'], grades: ['EN8', 'EN19', 'EN24', 'D2', 'H13'], tell: 'square' },
-  blocks: { name: 'Square & steel blocks', option: 'Square blocks', forms: ['Block'], fams: ['tool', 'alloy'], grades: ['D2', 'D3', 'H13', 'DB6', 'P20', 'P20+Ni', 'EN24'], tell: 'block' },
+  blocks: { name: 'Square & steel blocks', option: 'Square & steel blocks', forms: ['Block'], fams: ['tool', 'alloy'], grades: ['D2', 'D3', 'H13', 'DB6', 'P20', 'P20+Ni', 'EN24'], tell: 'block' },
   imported: { name: 'Imported materials', option: 'Imported materials', forms: ['As specified'], fams: ['tool', 'stainless', 'alloy'], grades: ['D2', 'H13', 'M2', 'P20', 'SS 316', '17-4 PH'], tell: 'any' },
   local: { name: 'Locally sourced materials', option: 'Local materials', forms: ['As specified'], fams: ['carbon', 'alloy', 'case'], grades: ['IS 2062 E250', 'EN8', 'EN19', 'EN24', '20MnCr5'], tell: 'any' },
 };
@@ -44,7 +45,7 @@ export function specimenSVG(g, size = 48) {
   return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><defs><radialGradient id="${id}g" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></radialGradient><clipPath id="${id}c"><circle cx="24" cy="24" r="20.5"/></clipPath></defs><circle cx="24" cy="24" r="22.5" fill="#0b0e11" stroke="rgba(255,255,255,.16)"/><circle cx="24" cy="24" r="20.5" fill="url(#${id}g)"/><g clip-path="url(#${id}c)"><path d="M0 31.5C12 29 30 35 48 30.5V48H0Z" fill="${g.paint}" opacity=".95"/></g><g fill="none" stroke="rgba(255,255,255,.22)" stroke-width=".6"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="9.5"/><circle cx="24" cy="24" r="4.5"/></g></svg>`;
 }
 
-export function initCatalog({ waLink, scrollToEl, lenis, reduced, canUse3D, BUSINESS, onListChange = () => {} }) {
+export function initCatalog({ waLink, scrollToEl, lenis, reduced, canUse3D, BUSINESS, onListChange = () => {}, onListToForm = () => {} }) {
   const html = document.documentElement;
 
   /* ---------------- Toast ---------------- */
@@ -73,7 +74,7 @@ export function initCatalog({ waLink, scrollToEl, lenis, reduced, canUse3D, BUSI
     });
     d.addEventListener('pointerdown', (e) => { if (e.target === d) d.dataset.downOnBackdrop = '1'; else delete d.dataset.downOnBackdrop; });
   });
-  $$('[data-close-nav]').forEach((a) => a.addEventListener('click', () => { const d = a.closest('dialog'); if (d) closeSheet(d); }));
+  document.addEventListener('click', (e) => { const d = e.target.closest('[data-close-nav]')?.closest('dialog'); if (d) closeSheet(d); });
 
   /* ---------------- Enquiry list ---------------- */
   const KEY = 'srs-enquiry-v1';
@@ -103,7 +104,7 @@ export function initCatalog({ waLink, scrollToEl, lenis, reduced, canUse3D, BUSI
   }
   function syncListUI(bump) {
     const n = list.length;
-    countEl.textContent = n;
+    countEl.textContent = n; document.documentElement.classList.toggle('has-list', n > 0);
     listBtn.forEach((b) => b.classList.toggle('has-items', n > 0));
     const hb = $('.hdr__list'); hb.setAttribute('aria-label', `Open enquiry list, ${n} item${n === 1 ? '' : 's'}`);
     if (bump && !reduced) { hb.classList.remove('is-bump'); void hb.offsetWidth; hb.classList.add('is-bump'); }
@@ -149,24 +150,26 @@ export function initCatalog({ waLink, scrollToEl, lenis, reduced, canUse3D, BUSI
     const b = e.target.closest('[data-rm]'); if (!b) return;
     const li = b.closest('.litem'); list = list.filter((x) => x.uid !== li.dataset.uid); save(); renderList();
   });
-  $('[data-list-clear]').addEventListener('click', () => { list = []; save(); renderList(); toast('Enquiry list cleared.'); });
+  $('[data-list-clear]').addEventListener('click', () => { list = []; save(); renderList(); toast(tr('l.cleared', 'Enquiry list cleared.')); });
   $('[data-list-form]').addEventListener('click', () => {
     closeSheet(drawer);
-    const forms = [...new Set(list.map((it) => (it.type === 'grade' ? FORM_PRODUCT[it.form] : PRODUCTS[it.shot]?.option)).filter(Boolean))];
-    const sel = $('#f-product');
-    if (!sel.value) sel.value = forms.length === 1 ? forms[0] : 'Other / not sure';
-    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    const forms = [...new Set(list.map((it) => (it.type === 'grade' ? FORM_PRODUCT[it.form] : it.option || PRODUCTS[it.shot]?.option)).filter(Boolean))];
+    if (!document.querySelector('input[name="product"]:checked')) {
+      const want = forms.length === 1 ? forms[0] : 'Other / not sure';
+      const r = [...document.querySelectorAll('input[name="product"]')].find((x) => x.value === want);
+      if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    }
     scrollToEl($('#quote'));
-    setTimeout(() => $('#f-name').focus({ preventScroll: true }), reduced ? 0 : 1300);
+    onListToForm();
   });
   listBtn.forEach((b) => b.addEventListener('click', () => { const d = b.closest('dialog'); if (d && d !== drawer) closeSheet(d); renderList(); openSheet(drawer); }));
 
   function addToList(item, label) {
     const same = list.find((x) => x.type === item.type && (item.type === 'grade' ? x.id === item.id && x.form === item.form : x.shot === item.shot && !x.grade));
-    const open = { label: 'View list', fn: () => { renderList(); openSheet(drawer); } };
-    if (same) { toast(`${label} is already in your enquiry list.`, open); return; }
+    const open = { label: tr('l.view', 'View list'), fn: () => { renderList(); openSheet(drawer); } };
+    if (same) { toast(tr('l.dup', '{item} is already in your enquiry list.', { item: label }), open); return; }
     list.push({ uid: uid(), size: '', qty: '', grade: '', ...item }); save(); renderList(); syncListUI(true);
-    toast(`Added ${label} to your enquiry list.`, open);
+    toast(tr('l.added', 'Added {item} to your enquiry list.', { item: label }), open);
   }
 
   /* ---------------- Grade studio ---------------- */
@@ -174,7 +177,7 @@ export function initCatalog({ waLink, scrollToEl, lenis, reduced, canUse3D, BUSI
   let famSel = 'all', gradeSel = gradeByCode('EN24'), formSel = 'round', studio = null, tab = 'over';
   const elSel = new Set();
   const cmp = [];
-  $('[data-grade-total]').textContent = GRADES.length;
+  $$('[data-grade-total]').forEach((el) => { el.textContent = GRADES.length; });
 
   function renderFams() {
     famBox.innerHTML = '';
@@ -470,5 +473,5 @@ export function initCatalog({ waLink, scrollToEl, lenis, reduced, canUse3D, BUSI
   const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); idle(ensureStudio, { timeout: 1200 }); } }, { rootMargin: '1200px 0px' });
   io.observe($('#products'));
 
-  return { listLines, get count() { return list.length; } };
+  return { listLines, addItem: (item, label) => addToList({ type: 'product', shot: uid(), ...item }, label), get count() { return list.length; } };
 }

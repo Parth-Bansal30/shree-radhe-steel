@@ -4,18 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Shree Radhe Steel Industries | Alloy steel plates, bars &amp; blocks, New Delhi</title>
-  <meta name="description" content="Family-run steel and alloy steel trading business in New Delhi for over 40 years. Plates, flats, round and square bars, blocks; carbon, alloy, tool and stainless grades. Supplied across India. Call or WhatsApp for availability.">
+  <meta name="description" content="Family-run steel and alloy steel trading business in New Delhi for over 40 years. Plates, flats, round and square bars, blocks; carbon, alloy, tool and stainless grades. Cut to size, no minimum order. Supplied across India. Call or WhatsApp for availability.">
   <meta name="theme-color" content="#05161a">
   <meta name="color-scheme" content="dark">
-  <!-- TODO: replace example.com with the real domain once registered -->
-  <link rel="canonical" href="https://www.example.com/">
+  <!-- DOMAIN: the live address is https://shreeradhesteels.in. If it ever changes, update it here, in sitemap.xml, robots.txt and assets/shree-radhe-steel.vcf. -->
+  <link rel="canonical" href="https://shreeradhesteels.in/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shree Radhe Steel Industries">
   <meta property="og:title" content="Shree Radhe Steel Industries: alloy steel & steel, New Delhi">
   <meta property="og:description" content="Plates, bars, flats and blocks in carbon, alloy, tool and stainless grades. Family-run in Delhi for over 40 years. Supplied across India.">
-  <meta property="og:url" content="https://www.example.com/">
-  <!-- PLACEHOLDER: add a 1200×630 share image at assets/img/og-image.jpg -->
-  <meta property="og:image" content="https://www.example.com/assets/img/og-image.jpg">
+  <meta property="og:url" content="https://shreeradhesteels.in/">
+  <!-- Share image shown when the link is sent on WhatsApp / social apps (1200×630) -->
+  <meta property="og:image" content="https://shreeradhesteels.in/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shree Radhe Steel Industries: alloy steel and steel, supplied across India. Call +91 99111 94545.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
@@ -37,18 +40,19 @@
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://www.example.com/#business",
+    "@id": "https://shreeradhesteels.in/#business",
     "name": "Shree Radhe Steel Industries",
     "description": "Family-run steel and alloy steel trading business in New Delhi. Alloy steel plates, steel plates, flats, round bars, square bars and blocks, imported and local.",
-    "url": "https://www.example.com/",
+    "url": "https://shreeradhesteels.in/",
     "telephone": ["+91-9911194545", "+91-9999504545"],
     "email": "shreeradhe.steel.alloys@gmail.com",
     "founder": { "@type": "Person", "name": "Khajanchi Mal Bansal" },
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "T-128, Vishnu Garden, Khyala Village",
+      "streetAddress": "T-128A, Block D, Vishnu Garden",
       "addressLocality": "New Delhi",
       "addressRegion": "Delhi",
+      "postalCode": "110018",
       "addressCountry": "IN"
     },
     "areaServed": { "@type": "Country", "name": "India" },
@@ -57,7 +61,8 @@
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       "opens": "09:00", "closes": "21:00"
     }],
-    "paymentAccepted": "Advance payment"
+    "paymentAccepted": "Advance payment",
+    "taxID": "07AZMPB2516P1Z5"
   }
   </script>
 </head>
@@ -110,19 +115,20 @@
           <span class="sr-only">Menu</span><i></i><i></i>
         </button>
         <ul class="nav__menu" id="nav-menu" data-nav-menu>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#grades">Grades</a></li>
-          <li><a href="#why">Why us</a></li>
-          <li><a href="#story">Our story</a></li>
-          <li><a href="#ordering">Ordering</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li class="nav__menu-cta"><a class="btn btn--sun" href="#quote">Request a quotation</a></li>
+          <li><a href="#products" data-t="n.products">Products</a></li>
+          <li><a href="#grades" data-t="n.grades">Grades</a></li>
+          <li><a href="#weight" data-t="n.weight">Weight</a></li>
+          <li><a href="#story" data-t="n.story">Our story</a></li>
+          <li><a href="#ordering" data-t="n.ordering">Ordering</a></li>
+          <li><a href="#contact" data-t="n.contact">Contact</a></li>
+          <li class="nav__menu-cta"><a class="btn btn--sun" href="#quote" data-t="n.rq">Request a quotation</a></li>
         </ul>
       </nav>
       <button class="hdr__list" type="button" data-list-open aria-label="Open enquiry list"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg><span class="hdr__list-label">Enquiry list</span><b data-list-count>0</b></button>
       <a class="hdr__call" href="tel:+919911194545" aria-label="Call +91 99111 94545"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>99111 94545</span></a>
       <a class="hdr__wa" data-wa="Hello Shree Radhe Steel," href="https://wa.me/919911194545" target="_blank" rel="noopener" aria-label="WhatsApp +91 99111 94545"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
-      <a class="btn btn--sun btn--sm hdr__cta" href="#quote">Get a quote</a>
+      <div class="lang" role="group" aria-label="Language / Bhasha" data-lang-switch><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hg" aria-pressed="false" aria-label="Hinglish"><span class="lang__long">Hinglish</span><span class="lang__short" aria-hidden="true">HI</span></button></div>
+      <a class="btn btn--sun btn--sm hdr__cta" href="#quote" data-t="n.cta">Get a quote</a>
     </div>
   </header>
 
@@ -138,40 +144,44 @@
       <div class="chapter chapter--hero" data-chapter="0">
         <div class="hero">
           <p class="invocation" lang="hi" data-fade>॥ श्री राधे ॥</p>
-          <p class="eyebrow mono"><span class="dot" data-open-dot></span> Steel &amp; alloy steel trading · New Delhi</p>
+          <p class="eyebrow mono"><span class="dot" data-open-dot></span> <span data-t="h.eyebrow">Steel &amp; alloy steel trading · New Delhi</span></p>
           <!-- Headline options (docs/BRIEF.md): 1 in use -->
-          <h1 class="hero__title" data-split="hero">
+          <h1 class="hero__title" data-split="hero" data-t="h.title">
             <span class="ln">The right steel.</span>
             <span class="ln">The right grade.</span>
             <span class="ln ln--sun">Supplied across India.</span>
           </h1>
-          <p class="hero__lede" data-fade>Plates, flats, round bars, square bars and blocks in carbon, alloy, tool and stainless grades. Imported and local. Family-run in Delhi for over 40 years.</p>
+          <p class="hero__lede" data-fade data-t="h.lede">Plates, flats, round bars, square bars and blocks in carbon, alloy, tool and stainless grades. Cut to size, with no minimum order. Family-run in Delhi for over 40 years.</p>
           <div class="hero__cta" data-fade>
-            <a class="btn btn--sun btn--lg" href="#quote" data-magnetic>Request a quotation <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--glass btn--lg" data-wa="Hello Shree Radhe Steel, I'd like to check availability." href="https://wa.me/919911194545" target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp us</a>
+            <a class="btn btn--sun btn--lg" href="#quote" data-magnetic><span data-t="n.rq">Request a quotation</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--glass btn--lg" data-wa="Hello Shree Radhe Steel, I'd like to check availability." href="https://wa.me/919911194545" target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> <span data-t="h.wa">WhatsApp us</span></a>
+          </div>
+          <div class="hero__quick" data-fade>
+            <a href="#products"><span data-t="h.see">See products</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="#weight"><span data-t="h.weight">Weight calculator</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
           <dl class="hero__meta" data-fade>
             <div><dt class="mono">Call</dt><dd><a href="tel:+919911194545">+91 99111 94545</a> · <a href="tel:+919999504545">99995 04545</a></dd></div>
-            <div><dt class="mono">Hours</dt><dd>Mon–Sat, 9 AM–9 PM · <span data-open-status>Sunday closed</span></dd></div>
-            <div><dt class="mono">Family business</dt><dd>40+ years in Delhi's steel trade</dd></div>
+            <div><dt class="mono" data-t="h.hours">Hours</dt><dd>Mon–Sat, 9 AM–9 PM · <span data-open-status>Sunday closed</span></dd></div>
+            <div><dt class="mono">Family business</dt><dd data-t="h.fam">40+ years in Delhi's steel trade</dd></div>
           </dl>
         </div>
-        <a class="scrollcue mono" href="#ch-raw" aria-label="Scroll to explore"><i></i> Scroll to explore</a>
+        <a class="scrollcue mono" href="#ch-raw" aria-label="Scroll to explore"><i></i> <span data-t="h.scroll">Scroll to explore</span></a>
       </div>
 
       <article class="chapter" id="ch-raw" data-chapter="1">
         <div class="chapter__text">
           <p class="chapter__num mono">01 · Raw material</p>
-          <h2 class="chapter__title">It starts with the right material.</h2>
-          <p>Alloy steel and steel, from very thin plate to very thick block. Sourced from imported and local mills, so the material fits the job rather than the other way round.</p>
+          <h2 class="chapter__title" data-t="ch1.t">It starts with the right material.</h2>
+          <p data-t="ch1.p">Alloy steel and steel, from very thin plate to very thick block. Sourced from imported and local mills, so the material fits the job rather than the other way round.</p>
         </div>
       </article>
 
       <article class="chapter" data-chapter="2">
         <div class="chapter__text">
           <p class="chapter__num mono">02 · Precision</p>
-          <h2 class="chapter__title">Section and size, matched to your drawing.</h2>
-          <p>Round, square, flat, plate or block. Tell us the dimensions you need and we go through the specification with you before anything is quoted.</p>
+          <h2 class="chapter__title" data-t="ch2.t">Section and size, matched to your drawing.</h2>
+          <p data-t="ch2.p">Round, square, flat, plate or block. Tell us the dimensions you need and we go through the specification with you before anything is quoted.</p>
         </div>
         <div class="floaters" aria-hidden="true">
           <div class="glass floater" style="--fy: 22%"><span class="mono">Diameter</span><b>As specified</b></div>
@@ -183,9 +193,9 @@
       <article class="chapter" data-chapter="3">
         <div class="chapter__text">
           <p class="chapter__num mono">03 · Grade</p>
-          <h2 class="chapter__title">Every common grade. One call.</h2>
-          <p>Carbon, alloy, case-hardening, bearing, spring, tool and stainless steels. Mill certificates are supplied with material where available.</p>
-          <a class="textlink mono" href="#grades">Open the grade studio <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <h2 class="chapter__title" data-t="ch3.t">Every common grade. One call.</h2>
+          <p data-t="ch3.p">Carbon, alloy, case-hardening, bearing, spring, tool and stainless steels. Mill certificates are supplied with material where available.</p>
+          <a class="textlink mono" href="#grades"><span data-t="ch3.link">Open the grade studio</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="glass readout" aria-live="off">
           <p class="mono readout__k">Stamped on the bar end</p>
@@ -199,43 +209,44 @@
       <article class="chapter" data-chapter="4">
         <div class="chapter__text">
           <p class="chapter__num mono">04 · Supply</p>
-          <h2 class="chapter__title">Plates, rounds, squares, flats, blocks.</h2>
+          <h2 class="chapter__title" data-t="ch4.t">Plates, rounds, squares, flats, blocks.</h2>
           <!-- VERIFY: "established supplier contacts" is from Phase 1 copy; confirm wording -->
-          <p>Established supplier contacts across Delhi's steel trade help us find the grade and size you ask for, in the quantity you need.</p>
+          <p data-t="ch4.p">Established supplier contacts across Delhi's steel trade help us find the grade and size you ask for, in the quantity you need.</p>
         </div>
       </article>
 
       <article class="chapter" data-chapter="5">
         <div class="chapter__text">
           <p class="chapter__num mono">05 · Loading</p>
-          <h2 class="chapter__title">Counted, checked, then loaded.</h2>
+          <h2 class="chapter__title" data-t="ch5.t">Counted, checked, then loaded.</h2>
           <!-- VERIFY: confirm this description of the loading routine with the business -->
-          <p>Before dispatch, the material is matched to your order: grade, section, size and quantity. Then it is loaded for the journey.</p>
+          <p data-t="ch5.p">Before dispatch, the material is matched to your order: grade, section, size and quantity. Then it is loaded for the journey.</p>
         </div>
       </article>
 
       <article class="chapter" data-chapter="6">
         <div class="chapter__text">
           <p class="chapter__num mono">06 · Delivery</p>
-          <h2 class="chapter__title">Dispatched to wherever the job is.</h2>
-          <p>After advance payment, we arrange collection, dispatch or delivery to your location anywhere in India. Timing is confirmed for each order.</p>
-          <a class="btn btn--sun" href="#quote">Start an enquiry <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <h2 class="chapter__title" data-t="ch6.t">Dispatched to wherever the job is.</h2>
+          <p data-t="ch6.p">After advance payment, we arrange collection, dispatch or delivery to your location anywhere in India. Timing is confirmed for each order.</p>
+          <a class="btn btn--sun" href="#quote"><span data-t="ch6.btn">Start an enquiry</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <div class="story__tail" aria-hidden="true"></div>
     </section>
 
     <!-- ================= STATEMENT ================= -->
+    <a class="skipstory" href="#products" data-skipstory><span data-t="h.skip">Skip to products</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
     <section class="statement is-light" aria-label="About the business">
       <div class="toran" aria-hidden="true"></div>
       <div class="container">
-        <p class="statement__text" data-fill>For more than forty years the Bansal family has bought and sold steel in Delhi. When you call, you still speak to <em>the family.</em></p>
+        <p class="statement__text" data-fill data-t="st.text">For more than forty years the Bansal family has bought and sold steel in Delhi. When you call, you still speak to <em>the family.</em></p>
         <dl class="statement__facts">
-          <div><dt class="mono">Years in steel</dt><dd><span data-count="40">40</span>+</dd></div>
-          <div><dt class="mono">Vikas Bansal at the helm</dt><dd><span data-count="25">25</span>+ yrs</dd></div>
-          <!-- VERIFY: "approximately five or six" units: confirm the exact number -->
-          <div><dt class="mono">Trading units in Delhi</dt><dd>Several</dd></div>
-          <div><dt class="mono">Supply</dt><dd>Pan-India</dd></div>
+          <div><dt class="mono" data-t="st.years">Years in steel</dt><dd><span data-count="40">40</span>+</dd></div>
+          <div><dt class="mono" data-t="st.helm">Vikas Bansal at the helm</dt><dd><span data-count="25">25</span>+ yrs</dd></div>
+          <div><dt class="mono" data-t="st.mat">Material</dt><dd data-t="st.matv">Imported &amp; local</dd></div>
+          <div><dt class="mono">Supply</dt><dd data-t="st.pan">Pan-India</dd></div>
         </dl>
       </div>
     </section>
@@ -245,62 +256,62 @@
       <div class="products__pin">
         <header class="products__head container">
           <p class="eyebrow mono">Products</p>
-          <h2 class="title" id="products-title" data-split>What we supply</h2>
-          <p class="lede">Multiple grades and sizes in every category. Send your grade, size and quantity and we'll confirm current availability.</p>
+          <h2 class="title" id="products-title" data-split data-t="pr.title">What we supply</h2>
+          <p class="lede" data-t="pr.lede">Multiple grades and sizes in every category, cut to size, with no minimum order. Send your grade, size and quantity and we'll confirm current availability.</p>
         </header>
         <div class="products__viewport">
           <ul class="products__track" role="list" data-track>
             <!-- Studio images are rendered in the browser from 3D models; replace with real photos later (keep data-shot) -->
             <li class="pcard" data-tilt><figure class="pcard__media" data-shot="alloy-plates"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-plate-thick"/></svg><button class="pcard__more mono" type="button" data-product-open="alloy-plates"><span class="sr-only">Alloy steel plates: </span>Details <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></figure>
               <p class="pcard__idx mono">01</p><h3>Alloy steel plates</h3>
-              <p class="pcard__use">Machine parts, tooling, dies and heavy-duty fabrication.</p>
+              <p class="pcard__use" data-t="pr.u1">Machine parts, tooling, dies and heavy-duty fabrication.</p>
               <p class="pcard__spec mono">Multiple grades · thin to thick · confirmed on enquiry</p>
-              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Alloy steel plates" href="https://wa.me/919911194545" target="_blank" rel="noopener">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="alloy-plates"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> Add to list</button></div></li>
+              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Alloy steel plates" href="https://wa.me/919911194545" target="_blank" rel="noopener" data-t="pr.ask">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="alloy-plates"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="pr.add">Add to list</span></button></div></li>
             <li class="pcard" data-tilt><figure class="pcard__media" data-shot="steel-plates"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-plate"/></svg><button class="pcard__more mono" type="button" data-product-open="steel-plates"><span class="sr-only">Steel plates: </span>Details <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></figure>
               <p class="pcard__idx mono">02</p><h3>Steel plates</h3>
-              <p class="pcard__use">Fabrication, base plates, structural and general engineering work.</p>
+              <p class="pcard__use" data-t="pr.u2">Fabrication, base plates, structural and general engineering work.</p>
               <p class="pcard__spec mono">Multiple grades · thin to thick · confirmed on enquiry</p>
-              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Steel plates" href="https://wa.me/919911194545" target="_blank" rel="noopener">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="steel-plates"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> Add to list</button></div></li>
+              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Steel plates" href="https://wa.me/919911194545" target="_blank" rel="noopener" data-t="pr.ask">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="steel-plates"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="pr.add">Add to list</span></button></div></li>
             <li class="pcard" data-tilt><figure class="pcard__media" data-shot="flats"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-flat"/></svg><button class="pcard__more mono" type="button" data-product-open="flats"><span class="sr-only">Flats: </span>Details <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></figure>
               <p class="pcard__idx mono">03</p><h3>Flats</h3>
-              <p class="pcard__use">Brackets, frames, supports, machine parts and general fabrication.</p>
+              <p class="pcard__use" data-t="pr.u3">Brackets, frames, supports, machine parts and general fabrication.</p>
               <p class="pcard__spec mono">Multiple widths &amp; thicknesses · confirmed on enquiry</p>
-              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Flats" href="https://wa.me/919911194545" target="_blank" rel="noopener">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="flats"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> Add to list</button></div></li>
+              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Flats" href="https://wa.me/919911194545" target="_blank" rel="noopener" data-t="pr.ask">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="flats"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="pr.add">Add to list</span></button></div></li>
             <li class="pcard" data-tilt><figure class="pcard__media" data-shot="rounds"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-round"/></svg><button class="pcard__more mono" type="button" data-product-open="rounds"><span class="sr-only">Round bars: </span>Details <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></figure>
               <p class="pcard__idx mono">04</p><h3>Round bars</h3>
-              <p class="pcard__use">Shafts, pins, bushes, fasteners and turned components.</p>
+              <p class="pcard__use" data-t="pr.u4">Shafts, pins, bushes, fasteners and turned components.</p>
               <p class="pcard__spec mono">Multiple diameters &amp; grades · confirmed on enquiry</p>
-              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Round bars" href="https://wa.me/919911194545" target="_blank" rel="noopener">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="rounds"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> Add to list</button></div></li>
+              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Round bars" href="https://wa.me/919911194545" target="_blank" rel="noopener" data-t="pr.ask">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="rounds"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="pr.add">Add to list</span></button></div></li>
             <li class="pcard" data-tilt><figure class="pcard__media" data-shot="bars"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-bars"/></svg><button class="pcard__more mono" type="button" data-product-open="bars"><span class="sr-only">Bars: </span>Details <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></figure>
               <p class="pcard__idx mono">05</p><h3>Bars</h3>
-              <p class="pcard__use">Machining stock and general engineering components.</p>
+              <p class="pcard__use" data-t="pr.u5">Machining stock and general engineering components.</p>
               <p class="pcard__spec mono">Multiple sections &amp; grades · confirmed on enquiry</p>
-              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Bars" href="https://wa.me/919911194545" target="_blank" rel="noopener">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="bars"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> Add to list</button></div></li>
+              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Bars" href="https://wa.me/919911194545" target="_blank" rel="noopener" data-t="pr.ask">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="bars"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="pr.add">Add to list</span></button></div></li>
             <li class="pcard" data-tilt><figure class="pcard__media" data-shot="squares"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-square"/></svg><button class="pcard__more mono" type="button" data-product-open="squares"><span class="sr-only">Square bars: </span>Details <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></figure>
               <p class="pcard__idx mono">06</p><h3>Square bars</h3>
-              <p class="pcard__use">Machined parts, keys, tooling and structural components.</p>
+              <p class="pcard__use" data-t="pr.u6">Machined parts, keys, tooling and structural components.</p>
               <p class="pcard__spec mono">Multiple sections &amp; grades · confirmed on enquiry</p>
-              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Square bars" href="https://wa.me/919911194545" target="_blank" rel="noopener">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="squares"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> Add to list</button></div></li>
+              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Square bars" href="https://wa.me/919911194545" target="_blank" rel="noopener" data-t="pr.ask">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="squares"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="pr.add">Add to list</span></button></div></li>
             <li class="pcard" data-tilt><figure class="pcard__media" data-shot="blocks"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-block"/></svg><button class="pcard__more mono" type="button" data-product-open="blocks"><span class="sr-only">Square &amp; steel blocks: </span>Details <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></figure>
               <p class="pcard__idx mono">07</p><h3>Square &amp; steel blocks</h3>
-              <p class="pcard__use">Die blocks, moulds, fixtures and heavy machining.</p>
+              <p class="pcard__use" data-t="pr.u7">Die blocks, moulds, fixtures and heavy machining.</p>
               <p class="pcard__spec mono">Multiple block sizes &amp; grades · confirmed on enquiry</p>
-              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Square blocks / steel blocks" href="https://wa.me/919911194545" target="_blank" rel="noopener">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="blocks"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> Add to list</button></div></li>
+              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Square blocks / steel blocks" href="https://wa.me/919911194545" target="_blank" rel="noopener" data-t="pr.ask">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="blocks"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="pr.add">Add to list</span></button></div></li>
             <li class="pcard" data-tilt><figure class="pcard__media" data-shot="imported"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-imported"/></svg><button class="pcard__more mono" type="button" data-product-open="imported"><span class="sr-only">Imported materials: </span>Details <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></figure>
               <p class="pcard__idx mono">08</p><h3>Imported materials</h3>
-              <p class="pcard__use">Jobs that specify imported material or a particular grade.</p>
+              <p class="pcard__use" data-t="pr.u8">Jobs that specify imported material or a particular grade.</p>
               <p class="pcard__spec mono">Origin &amp; certificates confirmed for each order</p>
-              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Imported materials" href="https://wa.me/919911194545" target="_blank" rel="noopener">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="imported"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> Add to list</button></div></li>
+              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Imported materials" href="https://wa.me/919911194545" target="_blank" rel="noopener" data-t="pr.ask">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="imported"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="pr.add">Add to list</span></button></div></li>
             <li class="pcard" data-tilt><figure class="pcard__media" data-shot="local"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-local"/></svg><button class="pcard__more mono" type="button" data-product-open="local"><span class="sr-only">Locally sourced materials: </span>Details <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></figure>
               <p class="pcard__idx mono">09</p><h3>Locally sourced materials</h3>
-              <p class="pcard__use">Domestic stock for routine and repeat requirements.</p>
+              <p class="pcard__use" data-t="pr.u9">Domestic stock for routine and repeat requirements.</p>
               <p class="pcard__spec mono">Multiple grades &amp; sizes · confirmed on enquiry</p>
-              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Locally sourced materials" href="https://wa.me/919911194545" target="_blank" rel="noopener">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="local"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> Add to list</button></div></li>
+              <div class="pcard__actions"><a class="btn btn--glass btn--sm" data-ask="Locally sourced materials" href="https://wa.me/919911194545" target="_blank" rel="noopener" data-t="pr.ask">Ask for availability</a><button class="btn btn--line btn--sm" type="button" data-add-product="local"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="pr.add">Add to list</span></button></div></li>
             <li class="pcard pcard--end">
-              <p class="eyebrow mono">Not listed?</p>
-              <h3>Send us the specification.</h3>
-              <p class="pcard__use">If your section or grade isn't shown here, ask anyway. We trade most common alloy steel products.</p>
-              <a class="btn btn--sun btn--sm" data-ask="a section / grade not listed on the website" href="https://wa.me/919911194545" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
+              <p class="eyebrow mono" data-t="pr.nl">Not listed?</p>
+              <h3 data-t="pr.nlT">Send us the specification.</h3>
+              <p class="pcard__use" data-t="pr.nlP">If your section or grade isn't shown here, ask anyway. We trade most common alloy steel products.</p>
+              <a class="btn btn--sun btn--sm" data-ask="a section / grade not listed on the website" href="https://wa.me/919911194545" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> <span data-t="pr.askWa">Ask on WhatsApp</span></a>
             </li>
           </ul>
         </div>
@@ -314,9 +325,9 @@
         <header class="grades__head">
           <div>
             <p class="eyebrow mono">Grade studio</p>
-            <h2 class="title" id="grades-title" data-split>See the grade before you ask for it.</h2>
+            <h2 class="title" id="grades-title" data-split data-t="gr.title">See the grade before you ask for it.</h2>
           </div>
-          <p class="lede">Browse <span data-grade-total>49</span> grades with their chemistry, heat treatment and equivalents. Compare up to three side by side, then add what you need to your enquiry list.</p>
+          <p class="lede" data-t="gr.lede">Browse <span data-grade-total>49</span> grades with their chemistry, heat treatment and equivalents. Compare up to three side by side, then add what you need to your enquiry list.</p>
         </header>
 
         <div class="studio">
@@ -413,28 +424,94 @@
       </div>
     </section>
 
+    <!-- ================= WEIGHT CALCULATOR ================= -->
+    <section class="weight is-light is-sand" id="weight" aria-labelledby="weight-title" data-weight>
+      <div class="container">
+        <header class="sec-head">
+          <p class="eyebrow mono" data-t="w.ey">Weight calculator</p>
+          <h2 class="title" id="weight-title" data-split data-t="w.ttl">How much will it weigh?</h2>
+          <p class="lede" data-t="w.lede">Pick a section, type the size and see the weight straight away. Then ask for the price in one tap.</p>
+        </header>
+        <div class="weight__grid">
+          <div class="glass weight__form">
+            <div class="field">
+              <span class="label" id="w-sl" data-t="q.section">Section</span>
+              <div class="chips" role="radiogroup" aria-labelledby="w-sl">
+                <label><input type="radio" name="w_shape" value="Round" checked><span data-t="q.round">Round</span></label>
+                <label><input type="radio" name="w_shape" value="Square"><span data-t="q.square">Square</span></label>
+                <label><input type="radio" name="w_shape" value="Flat"><span data-t="q.flat">Flat</span></label>
+                <label><input type="radio" name="w_shape" value="Plate"><span data-t="q.plate">Plate</span></label>
+                <label><input type="radio" name="w_shape" value="Block"><span data-t="q.block">Block</span></label>
+              </div>
+            </div>
+            <div class="wdims">
+              <div class="field"><label for="w-a" data-w-la>Diameter</label><input id="w-a" inputmode="decimal" autocomplete="off" maxlength="8" value="50"></div>
+              <div class="field" data-w-fb hidden><label for="w-b" data-w-lb>Thickness</label><input id="w-b" inputmode="decimal" autocomplete="off" maxlength="8"></div>
+              <div class="field wunit"><label for="w-su" data-t="w.unit">Unit</label><select id="w-su"><option value="mm">mm</option><option value="inch">inch</option></select></div>
+            </div>
+            <div class="wdims">
+              <div class="field"><label for="w-l" data-t="w.len">Length</label><input id="w-l" inputmode="decimal" autocomplete="off" maxlength="8" value="3000"></div>
+              <div class="field wunit"><label for="w-lu" data-t="w.unit">Unit</label><select id="w-lu"><option value="mm">mm</option><option value="ft">feet</option><option value="m">metre</option></select></div>
+            </div>
+            <div class="wdims wdims--last">
+              <div class="field"><label for="w-mat" data-t="w.mat">Steel</label>
+                <select id="w-mat">
+                  <option value="7.85">Carbon &amp; alloy steel</option>
+                  <option value="7.93">Stainless 304 / 316</option>
+                  <option value="7.75">Stainless 410 / 420</option>
+                  <option value="7.70" data-grade="D2">D2 tool steel</option>
+                  <option value="7.80" data-grade="H13">H13 tool steel</option>
+                  <option value="8.16" data-grade="M2">M2 high speed steel</option>
+                </select></div>
+              <div class="field wpcs"><label for="w-n" data-t="w.n">Pieces</label>
+                <div class="stepper"><button type="button" data-w-step="-1" aria-label="One piece less">−</button><input id="w-n" inputmode="numeric" autocomplete="off" maxlength="5" value="1"><button type="button" data-w-step="1" aria-label="One piece more">+</button></div></div>
+            </div>
+          </div>
+
+          <div class="scale">
+            <svg class="scale__draw" viewBox="0 0 500 270" data-w-svg aria-hidden="true"></svg>
+            <div class="scale__led">
+              <p class="mono scale__k" data-t="w.total">Total weight</p>
+              <p class="scale__num mono"><b data-w-total>46.24</b><span>kg</span></p>
+              <p class="mono scale__sum" data-w-sum></p>
+              <p class="sr-only" role="status" data-w-live></p>
+            </div>
+            <dl class="scale__row">
+              <div><dt class="mono" data-t="w.each">Each piece</dt><dd class="mono" data-w-each>–</dd></div>
+              <div><dt class="mono" data-t="w.tonne">In tonnes</dt><dd class="mono" data-w-tonne>–</dd></div>
+            </dl>
+            <div class="scale__cta">
+              <button class="btn btn--sun" type="button" data-w-add><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="w.add">Add to enquiry</span></button>
+              <a class="btn btn--wa" data-w-wa href="https://wa.me/919911194545" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> <span data-t="w.ask">Ask the price</span></a>
+            </div>
+          </div>
+        </div>
+        <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg> <span data-t="w.note">This is the theoretical weight for the size you type. Actual weight varies a little with mill and cutting tolerance.</span></p>
+      </div>
+    </section>
+
     <!-- ================= WHY ================= -->
     <section class="why is-light" id="why" aria-labelledby="why-title">
       <canvas class="petals" data-petals aria-hidden="true"></canvas>
       <div class="container">
         <header class="sec-head">
-          <p class="eyebrow mono">Why customers choose us</p>
-          <h2 class="title" id="why-title" data-split>Experience you can call directly.</h2>
+          <p class="eyebrow mono" data-t="w.eyebrow">Why customers choose us</p>
+          <h2 class="title" id="why-title" data-split data-t="w.title">Experience you can call directly.</h2>
         </header>
         <div class="bento">
           <article class="glass tile tile--big" data-reveal data-glow>
             <p class="tile__num"><span data-count="40">40</span><sup>+</sup></p>
-            <p class="tile__numlabel mono">years in Delhi's steel trade</p>
-            <p>The Bansal family began trading steel in Delhi more than four decades ago. When you call, you speak to people who have spent their working lives buying and selling steel.</p>
+            <p class="tile__numlabel mono" data-t="w.numlabel">years in Delhi's steel trade</p>
+            <p data-t="w.big">The Bansal family began trading steel in Delhi more than four decades ago. When you call, you speak to people who have spent their working lives buying and selling steel.</p>
           </article>
-          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-family"/></svg><h3>Family-run</h3><p>Owner-managed for two generations, with the owners involved in daily trade.</p></article>
-          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-handshake"/></svg><h3>Direct dealing</h3><p>No call centre and no chain of middlemen. You deal with the people who quote and arrange your order.</p></article>
-          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg><h3>Multiple grades &amp; sizes</h3><p>Thin to very thick sections across plates, flats, rounds, squares and blocks.</p></article>
-          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cert"/></svg><h3>Mill certificates</h3><p>Supplied with material where available. Ask when you order and we'll confirm.</p></article>
-          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><h3>Imported &amp; local</h3><p>Imported and domestic sources, so we can meet the specification your job calls for.</p></article>
-          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-route"/></svg><h3>Pan-India supply</h3><p>We arrange dispatch to customers across India once the order is confirmed.</p></article>
-          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Answered in business hours</h3><p>Phone and WhatsApp enquiries are answered Monday to Saturday, 9 AM to 9 PM.</p></article>
-          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg><h3>Personal service</h3><p>Visit us, call, or send a drawing on WhatsApp. Whichever suits you.</p></article>
+          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-family"/></svg><h3 data-t="w.h1">Family-run</h3><p data-t="w.p1">Owner-managed for two generations, with the owners involved in daily trade.</p></article>
+          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-handshake"/></svg><h3 data-t="w.h2">Direct dealing</h3><p data-t="w.p2">No call centre and no chain of middlemen. You deal with the people who quote and arrange your order.</p></article>
+          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg><h3 data-t="w.h3">Multiple grades &amp; sizes</h3><p data-t="w.p3">Thin to very thick sections across plates, flats, rounds, squares and blocks.</p></article>
+          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cert"/></svg><h3 data-t="w.h4">Mill certificates</h3><p data-t="w.p4">Supplied with material where available. Ask when you order and we'll confirm.</p></article>
+          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><h3 data-t="w.h5">Imported &amp; local</h3><p data-t="w.p5">Imported and domestic sources, so we can meet the specification your job calls for.</p></article>
+          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-route"/></svg><h3 data-t="w.h6">Pan-India supply</h3><p data-t="w.p6">We arrange dispatch to customers across India once the order is confirmed.</p></article>
+          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cut"/></svg><h3 data-t="w.h7">Cut to size</h3><p data-t="w.p7">Tell us the finished size you need and we cut the material for you.</p></article>
+          <article class="glass tile" data-reveal data-glow><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><h3 data-t="w.h8">No minimum order</h3><p data-t="w.p8">One piece or a full load, send us the enquiry.</p></article>
         </div>
       </div>
     </section>
@@ -443,38 +520,35 @@
     <section class="family is-light is-sand" id="story" aria-labelledby="story-title">
       <div class="container family__grid">
         <div class="family__text">
-          <p class="eyebrow mono">Our story</p>
-          <h2 class="title" id="story-title" data-split>One family. Four decades in steel.</h2>
-          <p class="lede">Shree Radhe Steel Industries is a family business, handed from one generation to the next and still run by the family today.</p>
+          <p class="eyebrow mono" data-t="fa.eyebrow">Our story</p>
+          <h2 class="title" id="story-title" data-split data-t="fa.title">One family. Four decades in steel.</h2>
+          <p class="lede" data-t="fa.lede">Shree Radhe Steel Industries is a family business, handed from one generation to the next and still run by the family today.</p>
           <ol class="timeline" data-timeline>
             <li data-reveal>
-              <p class="mono timeline__when">40+ years ago</p>
-              <h3>Khajanchi Mal Bansal starts the business</h3>
+              <p class="mono timeline__when" data-t="fa.w1">40+ years ago</p>
+              <h3 data-t="fa.h1">Khajanchi Mal Bansal starts the business</h3>
               <!-- VERIFY: founding year / first location -->
-              <p>Our founder started trading steel in Delhi and dealt directly with his customers. The business still works that way today.</p>
+              <p data-t="fa.p1">Our founder started trading steel in Delhi and dealt directly with his customers. The business still works that way today.</p>
             </li>
             <li data-reveal>
-              <p class="mono timeline__when">Growing in Delhi</p>
-              <h3>The family trade expands</h3>
+              <p class="mono timeline__when" data-t="fa.w2">Growing in Delhi</p>
+              <h3 data-t="fa.h2">The family trade expands</h3>
               <!-- VERIFY: exact number of units (user said approximately five or six) -->
-              <p>Over the years the family has operated several steel trading units across Delhi.</p>
+              <p data-t="fa.p2">Over the years the family has operated several steel trading units across Delhi.</p>
             </li>
             <li data-reveal>
-              <p class="mono timeline__when">25+ years</p>
-              <h3>Vikas Bansal leads the business</h3>
-              <p>Vikas Bansal has run Shree Radhe Steel Industries for more than 25 years. Today the business supplies alloy steel and steel products, imported and local, to buyers across India.</p>
+              <p class="mono timeline__when" data-t="fa.w3">25+ years</p>
+              <h3 data-t="fa.h3">Vikas Bansal leads the business</h3>
+              <p data-t="fa.p3">Vikas Bansal has run Shree Radhe Steel Industries for more than 25 years. Today the business supplies alloy steel and steel products, imported and local, to buyers across India.</p>
             </li>
           </ol>
         </div>
         <div class="family__media">
-          <!-- PLACEHOLDER: family photographs -->
-          <figure class="frame frame--a" data-reveal><span class="frame__ph mono">Photo pending<br>Khajanchi Mal Bansal · Founder</span></figure>
-          <figure class="frame frame--b" data-reveal><span class="frame__ph mono">Photo pending<br>Vikas Bansal · Proprietor</span></figure>
-          <blockquote class="glass quote" data-reveal>
-            <p>“A customer who comes back is worth more than a sale made once.”</p>
-            <!-- PLACEHOLDER QUOTE: replace with a real line from the family, or remove -->
-            <footer class="mono">Placeholder: family quote to be confirmed</footer>
-          </blockquote>
+          <div class="glass gen gen--feature" data-reveal>
+            <svg class="gen__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <p class="gen__text" data-t="fa.gen">Two generations of the Bansal family, and customers still deal with the family directly.</p>
+            <p class="gen__by mono" data-t="f.founder">Founded by Khajanchi Mal Bansal · Run by Vikas Bansal</p>
+          </div>
         </div>
       </div>
     </section>
@@ -483,17 +557,31 @@
     <section class="ordering is-light" id="ordering" aria-labelledby="ordering-title">
       <div class="container">
         <header class="sec-head">
-          <p class="eyebrow mono">How ordering works</p>
-          <h2 class="title" id="ordering-title" data-split>Four steps from enquiry to dispatch.</h2>
+          <p class="eyebrow mono" data-t="o.eyebrow">How ordering works</p>
+          <h2 class="title" id="ordering-title" data-split data-t="o.title">Four steps from enquiry to dispatch.</h2>
         </header>
         <ol class="steps" data-steps>
-          <li class="step"><span class="step__num mono">01</span><h3>Send your requirement</h3><p>Call, WhatsApp, visit us, or use the quotation form. Drawings and specifications are welcome.</p></li>
-          <li class="step"><span class="step__num mono">02</span><h3>Confirm grade, size &amp; quantity</h3><p>We go through the specification with you so the material matches the job.</p></li>
-          <li class="step"><span class="step__num mono">03</span><h3>Receive availability &amp; quotation</h3><p>We confirm what's available, the price, and whether a mill certificate can be supplied.</p></li>
-          <li class="step"><span class="step__num mono">04</span><h3>Pay in advance &amp; dispatch</h3><p>After advance payment, we arrange collection, dispatch or delivery to your location.</p></li>
+          <li class="step"><span class="step__num mono">01</span><h3 data-t="o.h1">Send your requirement</h3><p data-t="o.p1">Call, WhatsApp, visit us, or use the quotation form. Drawings and specifications are welcome.</p></li>
+          <li class="step"><span class="step__num mono">02</span><h3 data-t="o.h2">Confirm grade, size &amp; quantity</h3><p data-t="o.p2">We go through the specification with you so the material matches the job.</p></li>
+          <li class="step"><span class="step__num mono">03</span><h3 data-t="o.h3">Receive availability &amp; quotation</h3><p data-t="o.p3">We confirm what's available, the price, and whether a mill certificate can be supplied.</p></li>
+          <li class="step"><span class="step__num mono">04</span><h3 data-t="o.h4">Pay in advance &amp; dispatch</h3><p data-t="o.p4">After advance payment, we arrange collection, dispatch or delivery to your location.</p></li>
           <li class="steps__line" aria-hidden="true"><i data-steps-line></i></li>
         </ol>
-        <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg> Availability, delivery timing and certificate availability are confirmed individually for every order.</p>
+        <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg> <span data-t="o.note">Availability, delivery timing and certificate availability are confirmed individually for every order.</span></p>
+
+        <div class="qas" id="questions">
+          <h3 class="qas__title" data-t="fq.t">Buyers usually ask</h3>
+          <div class="qas__list">
+            <details class="qa"><summary><span data-t="fq1q">How do I get a price?</span><i aria-hidden="true"></i></summary><p data-t="fq1a">Send us the grade, size, quantity and delivery city by WhatsApp, phone or the <a href="#quote">quotation form</a>. We check what is available, then give you the price.</p></details>
+            <details class="qa"><summary><span data-t="fq2q">I don't know the exact grade. Can you still help?</span><i aria-hidden="true"></i></summary><p data-t="fq2a">Yes. Tell us what the part does, or send the drawing or a photo on WhatsApp, and we'll go through the specification with you before quoting.</p></details>
+            <details class="qa"><summary><span data-t="fq7q">Do you cut to size?</span><i aria-hidden="true"></i></summary><p data-t="fq7a">Yes. Send the finished size and any tolerance with your enquiry, and we'll include the cutting in your quotation.</p></details>
+            <details class="qa"><summary><span data-t="fq8q">Is there a minimum order?</span><i aria-hidden="true"></i></summary><p data-t="fq8a">No. You can order a single piece.</p></details>
+            <details class="qa"><summary><span data-t="fq3q">How does payment work?</span><i aria-hidden="true"></i></summary><p data-t="fq3a">Payment is in advance. Once it is received, we arrange collection from Delhi, dispatch or delivery.</p></details>
+            <details class="qa"><summary><span data-t="fq4q">Are you GST registered?</span><i aria-hidden="true"></i></summary><p data-t="fq4a">Yes. Our GSTIN is <span class="mono">07AZMPB2516P1Z5</span>. Add your own GSTIN to the enquiry so we have it ready for the bill.</p></details>
+            <details class="qa"><summary><span data-t="fq5q">Will I get a mill test certificate?</span><i aria-hidden="true"></i></summary><p data-t="fq5a">Where it is available for the material, yes. Tell us before you order and we'll confirm whether we can supply it.</p></details>
+            <details class="qa"><summary><span data-t="fq6q">Do you supply outside Delhi?</span><i aria-hidden="true"></i></summary><p data-t="fq6a">Yes, we supply across India. Transport and timing are confirmed separately for each order.</p></details>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -501,114 +589,244 @@
     <section class="supply" id="supply" aria-labelledby="supply-title">
       <div class="container supply__grid">
         <div>
-          <p class="eyebrow mono">Nationwide supply</p>
-          <h2 class="title" id="supply-title" data-split>From Delhi to wherever the job is.</h2>
-          <p class="lede">We supply customers across India. Once your order is confirmed and paid, we arrange dispatch or delivery to your city.</p>
+          <p class="eyebrow mono" data-t="su.eyebrow">Nationwide supply</p>
+          <h2 class="title" id="supply-title" data-split data-t="su.title">From Delhi to wherever the job is.</h2>
+          <p class="lede" data-t="su.lede">We supply customers across India. Once your order is confirmed and paid, we arrange dispatch or delivery to your city.</p>
           <ul class="ticks" role="list">
-            <li>Collection from our Delhi premises</li>
-            <li>Dispatch arranged to any state</li>
-            <li>Timing confirmed for every order</li>
+            <li data-t="su.t1">Collection from our Delhi premises</li>
+            <li data-t="su.t2">Dispatch arranged to any state</li>
+            <li data-t="su.t3">Timing confirmed for every order</li>
           </ul>
         </div>
         <figure class="map" data-supply-map>
           <svg viewBox="0 0 640 640" data-map-svg role="img" aria-label="Illustration: supply lines from New Delhi to cities across India"></svg>
-          <figcaption class="mono">Illustration only. Not a map of branches or fixed routes.</figcaption>
+          <figcaption class="mono" data-t="su.cap">Illustration only. Not a map of branches or fixed routes.</figcaption>
         </figure>
       </div>
     </section>
 
     <!-- ================= QUOTE ================= -->
+    <!-- Every field Netlify should store must exist in this static HTML (Netlify reads it at deploy time). -->
     <section class="quote-sec is-light is-sand" id="quote" aria-labelledby="quote-title">
       <div class="toran" aria-hidden="true"></div>
       <div class="container quote__grid">
         <div class="quote__intro">
-          <p class="eyebrow mono">Quotation</p>
-          <h2 class="title" id="quote-title" data-split>Tell us what you need.</h2>
-          <p class="lede">Share as much as you know: grade, size, quantity, delivery city. We'll reply with availability and a quotation during business hours.</p>
+          <p class="eyebrow mono" data-t="q.eyebrow">Quotation</p>
+          <h2 class="title" id="quote-title" data-split data-t="q.title">Tell us what you need.</h2>
+          <p class="lede" data-t="q.lede">Three short steps. Fill in what you know and leave the rest; we'll call or WhatsApp you during business hours with availability and a price.</p>
+
+
           <div class="quote__alt">
-            <a class="btn btn--wa" data-wa="Hello Shree Radhe Steel, I'd like a quotation." href="https://wa.me/919911194545" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp instead</a>
-            <a class="btn btn--line" href="tel:+919911194545"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Call sales</a>
+            <a class="btn btn--wa" data-wa="Hello Shree Radhe Steel, I'd like a quotation." href="https://wa.me/919911194545" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> <span data-t="q.waInstead">WhatsApp instead</span></a>
+            <a class="btn btn--line" href="tel:+919911194545"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> <span data-t="q.call">Call sales</span></a>
           </div>
           <p class="mono quote__hours"><span class="dot" data-open-dot></span> <span data-open-status>Mon–Sat, 9 AM–9 PM</span></p>
+
+          <aside class="slip slip--side" data-slip aria-label="Your enquiry so far">
+            <div class="slip__head">
+              <svg class="slip__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"/></svg>
+              <div><b>Shree Radhe Steel Industries</b><span class="mono">GSTIN 07AZMPB2516P1Z5</span></div>
+            </div>
+            <p class="slip__title mono"><span data-t="q.slip">Enquiry slip</span> <span class="slip__ref" data-slip-ref></span></p>
+            <dl class="slip__rows" data-slip-rows></dl>
+            <p class="slip__empty" data-slip-empty data-t="q.slipEmpty">Your selections will appear here as you fill the form.</p>
+            <p class="slip__foot mono" data-t="q.slipFoot">Reply Mon–Sat, 9 AM–9 PM · Payment in advance</p>
+            <div class="slip__stamp" aria-hidden="true"><span data-t="q.stamp">Received</span><small class="mono" data-slip-stampref></small></div>
+          </aside>
         </div>
 
-        <form class="glass form" name="quote" method="POST" action="thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company_website" novalidate data-quote-form>
+        <form class="glass form qform" name="quote" method="POST" action="thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company_website" novalidate data-quote-form>
           <input type="hidden" name="form-name" value="quote">
-          <input type="hidden" name="subject" value="Steel enquiry from the website (%{submissionId})">
+          <input type="hidden" name="subject" value="Steel enquiry from the website">
+          <input type="hidden" name="reference" value="" data-ref-field>
+          <input type="hidden" name="language" value="English" data-lang-field>
           <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
 
-          <fieldset>
-            <legend class="mono">Your details</legend>
-            <div class="row">
-              <div class="field"><label for="f-name">Full name <b>*</b></label><input id="f-name" name="name" autocomplete="name" required><p class="field__error" id="e-name"></p></div>
-              <div class="field"><label for="f-company">Company <span>optional</span></label><input id="f-company" name="company" autocomplete="organization"></div>
-            </div>
-            <div class="row">
-              <div class="field"><label for="f-phone">Phone <b>*</b></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"><p class="field__error" id="e-phone"></p></div>
-              <div class="field"><label for="f-wa">WhatsApp <span>if different</span></label><input id="f-wa" name="whatsapp" type="tel" inputmode="tel"><p class="field__error" id="e-wa"></p></div>
-            </div>
-            <div class="row">
-              <div class="field"><label for="f-email">Email <span>optional</span></label><input id="f-email" name="email" type="email" autocomplete="email"><p class="field__error" id="e-email"></p></div>
-              <div class="field"><label for="f-city">City / state</label><input id="f-city" name="city" autocomplete="address-level2"></div>
-            </div>
-          </fieldset>
+          <ol class="qsteps" data-qsteps aria-label="Form progress">
+            <li data-qstep-tab="1" aria-current="step"><span class="mono">1</span><b data-t="q.s1">Material</b></li>
+            <li data-qstep-tab="2"><span class="mono">2</span><b data-t="q.s2">Delivery</b></li>
+            <li data-qstep-tab="3"><span class="mono">3</span><b data-t="q.s3">Your details</b></li>
+            <li class="qsteps__bar" aria-hidden="true"><i data-qbar></i></li>
+          </ol>
 
-          <fieldset>
-            <legend class="mono">Requirement</legend>
-            <div class="row">
-              <div class="field">
-                <label for="f-product">Product <b>*</b></label>
-                <select id="f-product" name="product" required>
-                  <option value="">Choose a product</option>
-                  <option>Alloy steel plates</option><option>Steel plates</option><option>Flats</option><option>Round bars</option><option>Bars</option><option>Square bars</option><option>Square blocks</option><option>Steel blocks</option><option>Imported materials</option><option>Local materials</option><option value="Other / not sure">Other / not sure</option>
-                </select>
-                <p class="field__error" id="e-product"></p>
-              </div>
-              <div class="field"><label for="f-grade">Grade / specification</label><input id="f-grade" name="grade" list="grade-list" placeholder="e.g. EN24, D2, SS 304" autocomplete="off"><datalist id="grade-list" data-grade-list></datalist></div>
-            </div>
+          <!-- STEP 1 -->
+          <fieldset class="qstep" data-qstep="1">
+            <legend class="qstep__legend"><span class="mono">01</span> <span data-t="q.l1">What do you need?</span></legend>
+
             <div class="field">
-              <span class="label" id="l-form">Form</span>
+              <span class="label" id="l-product"><span data-t="q.product">Product</span> <b>*</b></span>
+              <div class="pchoice" role="radiogroup" aria-labelledby="l-product" aria-describedby="e-product" data-product-choice>
+                <label><input type="radio" name="product" value="Alloy steel plates" data-form-hint="Plate"><span><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-plate-thick"/></svg><b>Alloy steel plates</b></span></label>
+                <label><input type="radio" name="product" value="Steel plates" data-form-hint="Plate"><span><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-plate"/></svg><b>Steel plates</b></span></label>
+                <label><input type="radio" name="product" value="Round bars" data-form-hint="Round"><span><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-round"/></svg><b>Round bars</b></span></label>
+                <label><input type="radio" name="product" value="Square bars" data-form-hint="Square"><span><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-square"/></svg><b>Square bars</b></span></label>
+                <label><input type="radio" name="product" value="Flats" data-form-hint="Flat"><span><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-flat"/></svg><b>Flats</b></span></label>
+                <label><input type="radio" name="product" value="Bars"><span><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-bars"/></svg><b>Bars</b></span></label>
+                <label><input type="radio" name="product" value="Square &amp; steel blocks" data-form-hint="Block"><span><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-block"/></svg><b>Square &amp; steel blocks</b></span></label>
+                <label><input type="radio" name="product" value="Imported materials"><span><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-imported"/></svg><b>Imported materials</b></span></label>
+                <label><input type="radio" name="product" value="Local materials"><span><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#p-local"/></svg><b>Local materials</b></span></label>
+                <label><input type="radio" name="product" value="Other / not sure"><span><svg viewBox="0 0 160 90" aria-hidden="true"><circle cx="80" cy="45" r="28" fill="none" stroke="#8B95A3" stroke-width="1.4"/><path d="M70 37a10 10 0 1 1 13 9.5c-2 .8-3 2.2-3 4.5v2" fill="none" stroke="#FF8A3D" stroke-width="2.6" stroke-linecap="round"/><circle cx="80" cy="61" r="2.2" fill="#FF8A3D"/></svg><b data-t="q.notSure">Other / not sure</b></span></label>
+              </div>
+              <p class="field__error" id="e-product"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-grade"><span data-t="q.grade">Grade / specification</span> <span data-t="q.ifKnown">if known</span></label>
+              <input id="f-grade" name="grade" list="grade-list" placeholder="e.g. EN24, D2, SS 304" autocomplete="off" maxlength="120">
+              <datalist id="grade-list" data-grade-list></datalist>
+              <div class="quick" role="group" aria-label="Common grades">
+                <button type="button" data-grade-pick="EN8">EN8</button><button type="button" data-grade-pick="EN24">EN24</button><button type="button" data-grade-pick="EN31">EN31</button><button type="button" data-grade-pick="D2">D2</button><button type="button" data-grade-pick="H13">H13</button><button type="button" data-grade-pick="SS 304">SS 304</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label" id="l-form" data-t="q.section">Section</span>
               <div class="chips" role="radiogroup" aria-labelledby="l-form">
-                <label><input type="radio" name="form_type" value="Plate"><span>Plate</span></label>
-                <label><input type="radio" name="form_type" value="Flat"><span>Flat</span></label>
-                <label><input type="radio" name="form_type" value="Round"><span>Round</span></label>
-                <label><input type="radio" name="form_type" value="Square"><span>Square</span></label>
-                <label><input type="radio" name="form_type" value="Block"><span>Block</span></label>
-                <label><input type="radio" name="form_type" value="Other"><span>Other</span></label>
+                <label><input type="radio" name="form_type" value="Plate"><span data-t="q.plate">Plate</span></label>
+                <label><input type="radio" name="form_type" value="Flat"><span data-t="q.flat">Flat</span></label>
+                <label><input type="radio" name="form_type" value="Round"><span data-t="q.round">Round</span></label>
+                <label><input type="radio" name="form_type" value="Square"><span data-t="q.square">Square</span></label>
+                <label><input type="radio" name="form_type" value="Block"><span data-t="q.block">Block</span></label>
+                <label><input type="radio" name="form_type" value="Other"><span data-t="q.other">Other</span></label>
               </div>
             </div>
+
             <div class="row">
-              <div class="field"><label for="f-size">Size / dimensions</label><input id="f-size" name="size" placeholder="e.g. Ø 60 mm × 3 m"></div>
-              <div class="field"><label for="f-qty">Quantity</label><input id="f-qty" name="quantity" placeholder="kg, tonnes or pieces"></div>
+              <div class="field"><label for="f-size"><span data-t="q.size">Size / dimensions</span></label><input id="f-size" name="size" placeholder="e.g. Ø 60 mm × 3000 mm" maxlength="160" data-size></div>
+              <div class="field">
+                <label for="f-qty" data-t="q.qty">Quantity</label>
+                <div class="qty">
+                  <input id="f-qty" name="quantity" inputmode="decimal" placeholder="e.g. 500" maxlength="40">
+                  <select name="quantity_unit" aria-label="Unit" data-qty-unit><option value="kg">kg</option><option value="tonnes">tonnes</option><option value="pieces">pieces</option></select>
+                </div>
+              </div>
             </div>
-            <div class="row">
-              <div class="field"><label for="f-loc">Delivery location</label><input id="f-loc" name="delivery_location"></div>
-              <div class="field"><label for="f-date">Required by</label><input id="f-date" name="required_by" type="date"></div>
-            </div>
+
             <div class="field">
-              <span class="label">Drawing or specification <span>optional · up to 7 MB</span></span>
-              <label class="file">
-                <input id="f-file" name="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.dwg,.dxf,.xls,.xlsx,.doc,.docx,.csv">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg>
-                <span data-file-name>Choose a file or drop it here</span>
-              </label>
-              <p class="field__error" id="e-file"></p>
+              <span class="label" id="l-cut"><span data-t="q.cut">Cutting</span></span>
+              <div class="chips" role="radiogroup" aria-labelledby="l-cut">
+                <label><input type="radio" name="cutting" value="Cut to size"><span data-t="q.cutYes">Cut to my size</span></label>
+                <label><input type="radio" name="cutting" value="Full length"><span data-t="q.cutNo">Full length, no cutting</span></label>
+              </div>
             </div>
+
+            <div class="field">
+              <span class="label" id="l-mtc"><span data-t="q.mtc">Mill test certificate</span> <span data-t="q.mtcHint">where available</span></span>
+              <div class="chips" role="radiogroup" aria-labelledby="l-mtc">
+                <label><input type="radio" name="mtc" value="Required"><span data-t="q.needed">Needed</span></label>
+                <label><input type="radio" name="mtc" value="Not needed"><span data-t="q.notNeeded">Not needed</span></label>
+                <label><input type="radio" name="mtc" value="Not sure"><span data-t="q.notSure2">Not sure</span></label>
+              </div>
+            </div>
+
             <div class="flist" data-flist hidden>
-              <div class="flist__head"><span class="label">From your enquiry list</span><button class="textbtn" type="button" data-list-open>Edit list</button></div>
+              <div class="flist__head"><span class="label" data-t="q.fromList">Items in your enquiry list</span><button class="textbtn" type="button" data-list-open data-t="q.editList">Edit list</button></div>
               <ol class="flist__items" data-flist-items></ol>
               <input type="hidden" name="enquiry_list" data-flist-field>
             </div>
-            <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+
+            <div class="qnav">
+              <button class="btn btn--line" type="button" data-add-item><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="q.addItem">Add another item</span></button>
+              <button class="btn btn--sun" type="button" data-qnext><span data-t="q.next">Next: delivery</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
           </fieldset>
 
-          <div class="form__actions">
-            <button class="btn btn--sun btn--lg" type="submit" data-submit><span data-submit-label>Submit enquiry</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <a class="btn btn--wa btn--lg" href="https://wa.me/919911194545" data-wa-from-form><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp instead</a>
-            <a class="btn btn--line btn--lg" href="tel:+919911194545">Call sales</a>
-          </div>
+          <!-- STEP 2 -->
+          <fieldset class="qstep" data-qstep="2">
+            <legend class="qstep__legend"><span class="mono">02</span> <span data-t="q.l2">Where and when?</span></legend>
+
+            <div class="field">
+              <span class="label" id="l-mode" data-t="q.mode">Delivery or collection</span>
+              <div class="chips" role="radiogroup" aria-labelledby="l-mode">
+                <label><input type="radio" name="delivery_mode" value="Deliver to my site"><span data-t="q.deliver">Deliver to my site</span></label>
+                <label><input type="radio" name="delivery_mode" value="I will collect from Delhi"><span data-t="q.collect">I'll collect from Delhi</span></label>
+                <label><input type="radio" name="delivery_mode" value="Not decided"><span data-t="q.undecided">Not decided</span></label>
+              </div>
+            </div>
+
+            <div class="field"><label for="f-loc"><span data-t="q.loc">Delivery city and PIN code</span></label><input id="f-loc" name="delivery_location" autocomplete="address-level2" placeholder="e.g. Ludhiana, Punjab 141003" maxlength="140"></div>
+
+            <div class="field">
+              <span class="label" id="l-when" data-t="q.when">When do you need it?</span>
+              <div class="chips" role="radiogroup" aria-labelledby="l-when">
+                <label><input type="radio" name="needed_by" value="Urgent (this week)"><span data-t="q.urgent">Urgent, this week</span></label>
+                <label><input type="radio" name="needed_by" value="Within 2–3 weeks"><span data-t="q.weeks">In 2–3 weeks</span></label>
+                <label><input type="radio" name="needed_by" value="This month or later"><span data-t="q.later">This month or later</span></label>
+                <label><input type="radio" name="needed_by" value="Only checking price"><span data-t="q.price">Only checking the price</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label"><span data-t="q.drawing">Drawing or specification</span> <span data-t="q.drawingHint">optional · up to 7 MB</span></span>
+              <label class="file">
+                <input id="f-file" name="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.dwg,.dxf,.xls,.xlsx,.doc,.docx,.csv" aria-describedby="e-file">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg>
+                <span data-file-name data-t="q.file">Choose a file or drop it here</span>
+              </label>
+              <p class="field__error" id="e-file"></p>
+            </div>
+
+            <div class="field"><label for="f-msg"><span data-t="q.msg">Anything else?</span> <span data-t="q.optional">optional</span></label><textarea id="f-msg" name="message" rows="3" maxlength="2000" placeholder="Tolerance, cutting, heat treatment, or anything we should know" data-t-ph="q.msgPh"></textarea></div>
+
+            <div class="qnav">
+              <button class="btn btn--line" type="button" data-qback><span data-t="q.back">Back</span></button>
+              <button class="btn btn--sun" type="button" data-qnext><span data-t="q.next2">Next: your details</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </fieldset>
+
+          <!-- STEP 3 -->
+          <fieldset class="qstep" data-qstep="3">
+            <legend class="qstep__legend"><span class="mono">03</span> <span data-t="q.l3">Where should we reply?</span></legend>
+            <div class="row">
+              <div class="field"><label for="f-name"><span data-t="q.name">Your name</span> <b>*</b></label><input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name"><p class="field__error" id="e-name"></p></div>
+              <div class="field"><label for="f-company"><span data-t="q.company">Company / firm</span> <span data-t="q.optional">optional</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="120"></div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="f-phone"><span data-t="q.phone">Mobile number</span> <b>*</b></label>
+                <div class="tel"><span class="mono" aria-hidden="true">+91</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="98765 43210" maxlength="16" aria-describedby="e-phone"></div>
+                <p class="field__error" id="e-phone"></p>
+                <label class="check"><input type="checkbox" checked data-wa-same> <span data-t="q.waSame">Same number on WhatsApp</span></label>
+              </div>
+              <div class="field">
+                <label for="f-email"><span data-t="q.email">Email</span> <span data-t="q.optional">optional</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-email"><p class="field__error" id="e-email"></p>
+              </div>
+            </div>
+            <div class="field" data-wa-field hidden>
+              <label for="f-wa"><span data-t="q.wa">WhatsApp number</span></label>
+              <div class="tel"><span class="mono" aria-hidden="true">+91</span><input id="f-wa" name="whatsapp" type="tel" inputmode="tel" maxlength="16" aria-describedby="e-wa"></div>
+              <p class="field__error" id="e-wa"></p>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="f-gst"><span data-t="q.gst">Your GSTIN</span> <span data-t="q.gstHint">for a GST invoice, optional</span></label>
+                <input id="f-gst" name="buyer_gstin" maxlength="15" autocapitalize="characters" spellcheck="false" placeholder="15 characters" aria-describedby="e-gst" data-gst>
+                <p class="field__error" id="e-gst"></p>
+              </div>
+              <div class="field">
+                <span class="label" id="l-reply" data-t="q.reply">Best way to reply</span>
+                <div class="chips" role="radiogroup" aria-labelledby="l-reply">
+                  <label><input type="radio" name="reply_via" value="Phone call"><span data-t="q.rCall">Call</span></label>
+                  <label><input type="radio" name="reply_via" value="WhatsApp" checked><span>WhatsApp</span></label>
+                  <label><input type="radio" name="reply_via" value="Email"><span data-t="q.email">Email</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="slip slip--review" data-slip aria-label="Review your enquiry">
+              <p class="slip__title mono"><span data-t="q.review">Review</span> <span class="slip__ref" data-slip-ref></span></p>
+              <dl class="slip__rows" data-slip-rows></dl>
+            </div>
+
+            <div class="qnav qnav--submit">
+              <button class="btn btn--line" type="button" data-qback><span data-t="q.back">Back</span></button>
+              <button class="btn btn--sun btn--lg" type="submit" data-submit><span data-submit-label data-t="q.submit">Send enquiry</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <p class="qalt"><span data-t="q.orWa">Prefer WhatsApp?</span> <a href="https://wa.me/919911194545" data-wa-from-form data-t="q.waSend">Send these details on WhatsApp</a></p>
+          </fieldset>
+
           <div class="status" role="status" tabindex="-1" hidden data-form-status></div>
-          <p class="form__privacy">We use these details only to reply to your enquiry. <a href="privacy.html">Privacy note</a>.</p>
+          <p class="form__privacy"><span data-t="q.privacy">We use these details only to reply to your enquiry.</span> <span class="qdraft" data-draft-note hidden data-t="q.draft">Draft saved on this device.</span> <a href="privacy.html" data-t="q.privacyLink">Privacy note</a>.</p>
         </form>
       </div>
     </section>
@@ -617,34 +835,38 @@
     <section class="contact is-light" id="contact" aria-labelledby="contact-title">
       <div class="container contact__grid">
         <div>
-          <p class="eyebrow mono">Contact</p>
-          <h2 class="title" id="contact-title" data-split>Visit, call or WhatsApp.</h2>
+          <p class="eyebrow mono" data-t="n.contact">Contact</p>
+          <h2 class="title" id="contact-title" data-split data-t="c.title">Visit, call or WhatsApp.</h2>
           <dl class="contact__list">
-            <!-- PIN code deliberately omitted until confirmed (110063 or 110018) -->
-            <div><dt class="mono">Address</dt><dd>T-128, Vishnu Garden, Khyala Village<br>New Delhi, India</dd></div>
+            <div><dt class="mono" data-t="c.addr">Address</dt><dd>T-128A, Block D, Vishnu Garden<br>New Delhi 110018, India</dd></div>
             <div><dt class="mono">Phone</dt><dd><a href="tel:+919911194545">+91 99111 94545</a><br><a href="tel:+919999504545">+91 99995 04545</a></dd></div>
             <div><dt class="mono">WhatsApp</dt><dd><a data-wa="Hello Shree Radhe Steel," href="https://wa.me/919911194545" target="_blank" rel="noopener">+91 99111 94545</a></dd></div>
             <div><dt class="mono">Email</dt><dd><a href="mailto:shreeradhe.steel.alloys@gmail.com">shreeradhe.steel.alloys@gmail.com</a></dd></div>
-            <div><dt class="mono">Hours</dt><dd>Monday–Saturday, 9 AM–9 PM<br>Sunday closed<br><span class="openpill" data-open-status>…</span></dd></div>
+            <div><dt class="mono">GSTIN</dt><dd class="gstin"><span class="mono">07AZMPB2516P1Z5</span> <button class="textbtn" type="button" data-copy="07AZMPB2516P1Z5" data-t="c.copy">Copy</button></dd></div>
+            <div><dt class="mono" data-t="h.hours">Hours</dt><dd>Monday–Saturday, 9 AM–9 PM<br>Sunday closed<br><span class="openpill" data-open-status>…</span></dd></div>
           </dl>
-          <p class="contact__visit">Walk-in customers are welcome during business hours. For a specific size or grade, call ahead to check availability.</p>
+          <div class="contact__keep">
+            <a class="btn btn--sun btn--sm" href="assets/shree-radhe-steel.vcf" download="Shree Radhe Steel.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> <span data-t="c.save">Save our number</span></a>
+            <a class="btn btn--line btn--sm" href="https://wa.me/" target="_blank" rel="noopener" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> <span data-t="c.share">Share with a colleague</span></a>
+          </div>
+          <p class="contact__visit" data-t="c.visit">Walk-in customers are welcome during business hours. For a specific size or grade, call ahead to check availability.</p>
         </div>
         <div class="glass mapbox">
           <!-- Live map: loads from Google only when the visitor nears this section. No API key.
                It pins coordinates (taken from the Google listing, Nov 2026) rather than the listing itself, because the
-               listing shows a PIN code (not yet confirmed), "T-128A, Block D" and "Temporarily closed". The place card is
+               listing is marked "Temporarily closed". The place card is
                cropped out in CSS (.mapbox__frame --crop). VERIFY: once the Google Business Profile is corrected, set --crop: 0. -->
           <div class="mapbox__frame" data-map-frame data-src="https://www.google.com/maps?q=28.6541591,77.099517&amp;z=16&amp;output=embed">
             <div class="mapbox__ph">
               <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c8 0 14 6 14 14 0 10-14 26-14 26S10 28 10 18c0-8 6-14 14-14Z" fill="none" stroke="#9a4f04" stroke-width="1.6"/><circle cx="24" cy="18" r="5" fill="#f4a62a"/></svg>
-              <p class="mono">Loading map</p>
+              <p class="mono" data-t="c.loading">Loading map</p>
             </div>
           </div>
           <div class="mapbox__card">
-            <div><b>Shree Radhe Steel Industries</b><span>T-128, Vishnu Garden, Khyala Village, New Delhi</span></div>
+            <div><b>Shree Radhe Steel Industries</b><span>T-128A, Block D, Vishnu Garden, New Delhi 110018</span></div>
             <div class="mapbox__actions">
-              <a class="btn btn--sun btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=28.6541591%2C77.099517" target="_blank" rel="noopener">Get directions <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn--line btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=28.6541591%2C77.099517" target="_blank" rel="noopener">Open in Google Maps</a>
+              <a class="btn btn--sun btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=28.6541591%2C77.099517" target="_blank" rel="noopener"><span data-t="c.dir">Get directions</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--line btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=28.6541591%2C77.099517" target="_blank" rel="noopener" data-t="c.open">Open in Google Maps</a>
             </div>
           </div>
         </div>
@@ -656,7 +878,7 @@
       <div class="mandala" aria-hidden="true"><svg viewBox="-200 -200 400 400"><circle r="24"/><circle r="104"/><circle r="150"/><circle r="188"/><path transform="rotate(0)" d="M0-26C13-44 13-74 0-98C-13-74-13-44 0-26Z"/><path transform="rotate(45)" d="M0-26C13-44 13-74 0-98C-13-74-13-44 0-26Z"/><path transform="rotate(90)" d="M0-26C13-44 13-74 0-98C-13-74-13-44 0-26Z"/><path transform="rotate(135)" d="M0-26C13-44 13-74 0-98C-13-74-13-44 0-26Z"/><path transform="rotate(180)" d="M0-26C13-44 13-74 0-98C-13-74-13-44 0-26Z"/><path transform="rotate(225)" d="M0-26C13-44 13-74 0-98C-13-74-13-44 0-26Z"/><path transform="rotate(270)" d="M0-26C13-44 13-74 0-98C-13-74-13-44 0-26Z"/><path transform="rotate(315)" d="M0-26C13-44 13-74 0-98C-13-74-13-44 0-26Z"/><path transform="rotate(11.25)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(33.75)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(56.25)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(78.75)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(101.25)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(123.75)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(146.25)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(168.75)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(191.25)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(213.75)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(236.25)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(258.75)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(281.25)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(303.75)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(326.25)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(348.75)" d="M0-106C16-118 18-134 0-148C-18-134-16-118 0-106Z"/><path transform="rotate(0)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(15)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(30)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(45)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(60)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(75)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(90)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(105)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(120)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(135)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(150)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(165)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(180)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(195)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(210)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(225)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(240)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(255)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(270)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(285)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(300)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(315)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(330)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><path transform="rotate(345)" d="M0-152C9-160 9-171 0-181C-9-171-9-160 0-152Z"/><circle class="m-dot" cx="0.0" cy="-196.0" r="1.6"/><circle class="m-dot" cx="25.6" cy="-194.3" r="1.6"/><circle class="m-dot" cx="50.7" cy="-189.3" r="1.6"/><circle class="m-dot" cx="75.0" cy="-181.1" r="1.6"/><circle class="m-dot" cx="98.0" cy="-169.7" r="1.6"/><circle class="m-dot" cx="119.3" cy="-155.5" r="1.6"/><circle class="m-dot" cx="138.6" cy="-138.6" r="1.6"/><circle class="m-dot" cx="155.5" cy="-119.3" r="1.6"/><circle class="m-dot" cx="169.7" cy="-98.0" r="1.6"/><circle class="m-dot" cx="181.1" cy="-75.0" r="1.6"/><circle class="m-dot" cx="189.3" cy="-50.7" r="1.6"/><circle class="m-dot" cx="194.3" cy="-25.6" r="1.6"/><circle class="m-dot" cx="196.0" cy="-0.0" r="1.6"/><circle class="m-dot" cx="194.3" cy="25.6" r="1.6"/><circle class="m-dot" cx="189.3" cy="50.7" r="1.6"/><circle class="m-dot" cx="181.1" cy="75.0" r="1.6"/><circle class="m-dot" cx="169.7" cy="98.0" r="1.6"/><circle class="m-dot" cx="155.5" cy="119.3" r="1.6"/><circle class="m-dot" cx="138.6" cy="138.6" r="1.6"/><circle class="m-dot" cx="119.3" cy="155.5" r="1.6"/><circle class="m-dot" cx="98.0" cy="169.7" r="1.6"/><circle class="m-dot" cx="75.0" cy="181.1" r="1.6"/><circle class="m-dot" cx="50.7" cy="189.3" r="1.6"/><circle class="m-dot" cx="25.6" cy="194.3" r="1.6"/><circle class="m-dot" cx="0.0" cy="196.0" r="1.6"/><circle class="m-dot" cx="-25.6" cy="194.3" r="1.6"/><circle class="m-dot" cx="-50.7" cy="189.3" r="1.6"/><circle class="m-dot" cx="-75.0" cy="181.1" r="1.6"/><circle class="m-dot" cx="-98.0" cy="169.7" r="1.6"/><circle class="m-dot" cx="-119.3" cy="155.5" r="1.6"/><circle class="m-dot" cx="-138.6" cy="138.6" r="1.6"/><circle class="m-dot" cx="-155.5" cy="119.3" r="1.6"/><circle class="m-dot" cx="-169.7" cy="98.0" r="1.6"/><circle class="m-dot" cx="-181.1" cy="75.0" r="1.6"/><circle class="m-dot" cx="-189.3" cy="50.7" r="1.6"/><circle class="m-dot" cx="-194.3" cy="25.6" r="1.6"/><circle class="m-dot" cx="-196.0" cy="0.0" r="1.6"/><circle class="m-dot" cx="-194.3" cy="-25.6" r="1.6"/><circle class="m-dot" cx="-189.3" cy="-50.7" r="1.6"/><circle class="m-dot" cx="-181.1" cy="-75.0" r="1.6"/><circle class="m-dot" cx="-169.7" cy="-98.0" r="1.6"/><circle class="m-dot" cx="-155.5" cy="-119.3" r="1.6"/><circle class="m-dot" cx="-138.6" cy="-138.6" r="1.6"/><circle class="m-dot" cx="-119.3" cy="-155.5" r="1.6"/><circle class="m-dot" cx="-98.0" cy="-169.7" r="1.6"/><circle class="m-dot" cx="-75.0" cy="-181.1" r="1.6"/><circle class="m-dot" cx="-50.7" cy="-189.3" r="1.6"/><circle class="m-dot" cx="-25.6" cy="-194.3" r="1.6"/></svg></div>
       <div class="container">
         <p class="finale__radhe" lang="hi">॥ राधे राधे ॥</p>
-        <h2 class="finale__title" id="finale-title" data-split>Your next order starts with one call.</h2>
+        <h2 class="finale__title" id="finale-title" data-split data-t="fi.title">Your next order starts with one call.</h2>
         <div class="finale__cta">
           <a class="btn btn--sun btn--lg" href="tel:+919911194545" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> +91 99111 94545</a>
           <a class="btn btn--wa btn--lg" data-wa="Hello Shree Radhe Steel," href="https://wa.me/919911194545" target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a>
@@ -669,20 +891,21 @@
     <div class="container ftr__grid">
       <div>
         <a class="brand" href="#top"><svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"/></svg><span class="brand__text"><b>Shree Radhe</b><span>Steel Industries</span></span></a>
-        <p class="ftr__tag">Steel &amp; alloy steel trading. Family-run in Delhi.</p>
-        <p class="ftr__founder">Founded by Khajanchi Mal Bansal · Run by Vikas Bansal</p>
+        <p class="ftr__tag" data-t="f.tag">Steel &amp; alloy steel trading. Family-run in Delhi.</p>
+        <p class="ftr__founder" data-t="f.founder">Founded by Khajanchi Mal Bansal · Run by Vikas Bansal</p>
         <p class="ftr__radhe" lang="hi"><svg viewBox="0 0 92 64" aria-hidden="true"><g fill="none" stroke="#f4a62a" stroke-width="3" stroke-linejoin="round"><path d="M46 6C53 16 53 32 46 44C39 32 39 16 46 6Z"/><path d="M46 44C36 39 27 29 25 16C37 19 44 29 46 44ZM46 44C56 39 65 29 67 16C55 19 48 29 46 44Z"/><path d="M46 47C31 48 15 41 8 29C24 28 37 35 46 47ZM46 47C61 48 77 41 84 29C68 28 55 35 46 47Z"/></g></svg>राधे राधे</p>
       </div>
       <ul role="list">
-        <li><a href="#products">Products</a></li><li><a href="#grades">Grades</a></li><li><a href="#ordering">Ordering</a></li><li><a href="#quote">Quotation</a></li><li><a href="privacy.html">Privacy</a></li>
+        <li><a href="#products">Products</a></li><li><a href="#grades">Grades</a></li><li><a href="#weight">Weight calculator</a></li><li><a href="#ordering">Ordering</a></li><li><a href="#quote">Quotation</a></li><li><a href="privacy.html">Privacy</a></li>
       </ul>
       <div class="ftr__contact">
         <p><a href="tel:+919911194545">+91 99111 94545</a> · <a href="tel:+919999504545">+91 99995 04545</a></p>
         <p><a href="mailto:shreeradhe.steel.alloys@gmail.com">shreeradhe.steel.alloys@gmail.com</a></p>
-        <p>T-128, Vishnu Garden, Khyala Village, New Delhi</p>
+        <p>T-128A, Block D, Vishnu Garden, New Delhi 110018</p>
+        <p class="mono ftr__gst">GSTIN 07AZMPB2516P1Z5</p>
       </div>
     </div>
-    <div class="container ftr__base mono"><span>© <span data-year>2026</span> Shree Radhe Steel Industries</span><span>Preview build · content under review</span></div>
+    <div class="container ftr__base mono"><span>© <span data-year>2026</span> Shree Radhe Steel Industries</span><span data-t="f.base">Payment in advance · Supplied across India</span></div>
   </footer>
 
   <!-- Compare tray -->
@@ -714,12 +937,12 @@
         <div><p class="mono studio__k">Sections</p><ul class="tags" role="list" data-pd-forms></ul></div>
         <div><p class="mono studio__k">Steel families</p><ul class="tags" role="list" data-pd-fams></ul></div>
       </div>
-      <p class="mono studio__k">Related grades in the library</p>
+      <p class="mono studio__k" data-t="pd.rel">Related grades in the library</p>
       <ul class="gtags" role="list" data-pd-grades></ul>
-      <p class="mono studio__k">To quote quickly, tell us</p>
+      <p class="mono studio__k" data-t="pd.tell">To quote quickly, tell us</p>
       <ul class="checks" role="list" data-pd-tell></ul>
       <div class="pdlg__actions">
-        <button class="btn btn--sun" type="button" data-pd-add><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> Add to enquiry list</button>
+        <button class="btn btn--sun" type="button" data-pd-add><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg> <span data-t="pd.add">Add to enquiry list</span></button>
         <a class="btn btn--wa" data-pd-wa href="https://wa.me/919911194545" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
       </div>
       <p class="chem__note">Grades, sizes and availability are confirmed for each enquiry.</p>
@@ -729,20 +952,20 @@
   <!-- Enquiry list -->
   <dialog class="sheet drawer" data-list aria-labelledby="list-title">
     <div class="sheet__head">
-      <div><p class="eyebrow mono">Your enquiry</p><h2 id="list-title">Enquiry list</h2></div>
+      <div><p class="eyebrow mono">Your enquiry</p><h2 id="list-title" data-t="l.t">Enquiry list</h2></div>
       <button class="sheet__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-    <p class="drawer__lede">Add sizes and quantities if you know them, then send the whole list in one message. The list stays on this device until you clear it.</p>
+    <p class="drawer__lede" data-t="l.lede">Add sizes and quantities if you know them, then send the whole list in one message. The list stays on this device until you clear it.</p>
     <ol class="litems" data-litems></ol>
     <div class="drawer__empty" data-lempty>
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg>
-      <p>Your list is empty. Add grades from the <a href="#grades" data-close-nav>grade studio</a> or products from the <a href="#products" data-close-nav>catalogue</a>.</p>
+      <p data-t="l.empty">Your list is empty. Add grades from the <a href="#grades" data-close-nav>grade studio</a> or products from the <a href="#products" data-close-nav>catalogue</a>.</p>
     </div>
     <div class="drawer__foot" data-lfoot>
-      <a class="btn btn--wa" data-list-wa href="https://wa.me/919911194545" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Send on WhatsApp</a>
+      <a class="btn btn--wa" data-list-wa href="https://wa.me/919911194545" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> <span data-t="l.wa">Send on WhatsApp</span></a>
       <a class="btn btn--line" data-list-mail href="mailto:shreeradhe.steel.alloys@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg> Email</a>
-      <button class="btn btn--sun" type="button" data-list-form>Continue to quotation form <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <button class="textbtn" type="button" data-list-clear>Clear list</button>
+      <button class="btn btn--sun" type="button" data-list-form><span data-t="l.form">Continue to quotation form</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="textbtn" type="button" data-list-clear data-t="l.clear">Clear list</button>
     </div>
   </dialog>
 
@@ -751,7 +974,7 @@
   <nav class="actionbar" aria-label="Quick contact">
     <a href="tel:+919911194545"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
     <a data-wa="Hello Shree Radhe Steel," href="https://wa.me/919911194545" target="_blank" rel="noopener" class="is-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
-    <a href="#quote" class="is-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>Quote</a>
+    <a href="#quote" class="is-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg><span data-t="ab.quote">Quote</span></a>
   </nav>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -763,6 +986,10 @@
         <stop offset="0" stop-color="#6B7480"/><stop offset="1" stop-color="#252B34"/>
       </linearGradient>
     </defs>
+    <linearGradient id="wBody" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#8e99a3"/><stop offset=".3" stop-color="#f2f5f7"/><stop offset=".55" stop-color="#9aa5b0"/><stop offset="1" stop-color="#39434c"/></linearGradient>
+    <linearGradient id="wTop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#dfe5ea"/><stop offset=".5" stop-color="#f7f9fa"/><stop offset="1" stop-color="#aab4bd"/></linearGradient>
+    <linearGradient id="wSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d7883"/><stop offset="1" stop-color="#424c56"/></linearGradient>
+    <linearGradient id="wCap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#a3adb6"/></linearGradient>
     <linearGradient id="lotusStroke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".6" stop-color="#f4a62a"/><stop offset="1" stop-color="#e8781e"/></linearGradient>
     <symbol id="logo-mark" viewBox="0 0 48 48"><defs><linearGradient id="lmA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD98F"/><stop offset=".5" stop-color="#C9D3CF"/><stop offset="1" stop-color="#4E6A6C"/></linearGradient><linearGradient id="lmP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD47E"/><stop offset="1" stop-color="#E8781E"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="11" fill="#0B2A30" stroke="url(#lmA)" stroke-width="1.5"/><g fill="url(#lmP)" stroke="#0B2A30" stroke-width=".7" stroke-linejoin="round"><path d="M24 30.5C17.5 31 11.5 28 9 23C15.5 22.5 21 25.5 24 30.5ZM24 30.5C30.5 31 36.5 28 39 23C32.5 22.5 27 25.5 24 30.5Z" opacity=".85"/><path d="M24 29C19 26.5 14.5 21.5 13.5 15C19.5 16.5 23 21.5 24 29ZM24 29C29 26.5 33.5 21.5 34.5 15C28.5 16.5 25 21.5 24 29Z"/><path d="M24 9.5C27.6 14.5 27.6 23 24 29C20.4 23 20.4 14.5 24 9.5Z"/></g><path d="M14 36.5h20" stroke="url(#lmA)" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <!-- icons (stroke) -->
@@ -783,6 +1010,7 @@
     <symbol id="i-list" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h8v6H3zM15 9h6v6h-6z"/><path d="M13 3v2.5M13 8v2.5M13 13.5V16M13 18.5V21"/></g></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-compare" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 4v16M16 4v16M3 8h5M16 16h5M3 16h5M16 8h5"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>

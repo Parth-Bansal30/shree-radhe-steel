@@ -2,6 +2,8 @@
    No trackers, no API keys. GSAP, ScrollTrigger and Lenis load from CDNs; everything degrades without them. */
 import { FAMILIES } from './grades.js';
 import { initCatalog } from './catalog.js';
+import { initWeight } from './weight.js';
+import { t, captureEnglish, applyLang, setLang, getLang } from './i18n.js';
 
 const BUSINESS = {
   whatsapp: '919911194545',
@@ -82,8 +84,23 @@ function splitWords(el, { mask = true } = {}) {
   };
   walk(el);
 }
+captureEnglish();
+applyLang();
 $$('[data-split]').forEach((el) => splitWords(el));
 $$('[data-fill]').forEach((el) => splitWords(el, { mask: false }));
+
+/* ---------- English / Hinglish ---------- */
+// After a swap, re-split animated headings so they stay visible and keep their word styling.
+function onLangSwap(el) {
+  if (el.matches('[data-split]')) splitWords(el);
+  if (el.matches('[data-fill]')) { splitWords(el, { mask: false }); $$('.w', el).forEach((w) => w.classList.add('is-on')); }
+}
+$$('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.lang === getLang()) return;
+  setLang(b.dataset.lang, onLangSwap);
+  updateOpenStatus();
+  requestAnimationFrame(() => window.ScrollTrigger?.refresh());
+}));
 
 /* ---------- Header + nav ---------- */
 const header = $('[data-header]');
@@ -100,7 +117,7 @@ navToggle?.addEventListener('click', () => setNav(navToggle.getAttribute('aria-e
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navToggle?.getAttribute('aria-expanded') === 'true') { setNav(false); navToggle.focus(); } });
 matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setNav(false); });
 const navLinks = $$('.nav__menu a[href^="#"]');
-['products', 'grades', 'why', 'story', 'ordering', 'contact', 'quote', 'supply'].forEach((id) => {
+['products', 'grades', 'weight', 'why', 'story', 'ordering', 'contact', 'quote', 'supply'].forEach((id) => {
   const el = document.getElementById(id); if (!el) return;
   new IntersectionObserver(([en]) => { if (en.isIntersecting) navLinks.forEach((a) => a.setAttribute('aria-current', String(a.hash === `#${id}`))); }, { rootMargin: '-45% 0px -50% 0px' }).observe(el);
 });
@@ -112,10 +129,10 @@ function updateOpenStatus() {
   const get = (t) => parts.find((p) => p.type === t)?.value;
   const day = get('weekday'); const mins = Number(get('hour')) * 60 + Number(get('minute'));
   const open = day !== 'Sun' && mins >= 540 && mins < 1260;
-  const text = open ? 'Open now · until 9 PM'
-    : day === 'Sun' ? 'Closed today · opens Mon 9 AM'
-      : mins < 540 ? 'Closed · opens 9 AM today'
-        : day === 'Sat' ? 'Closed · opens Mon 9 AM' : 'Closed · opens 9 AM tomorrow';
+  const text = open ? t('js.open', 'Open now · until 9 PM')
+    : day === 'Sun' ? t('js.closedSun', 'Closed today · opens Mon 9 AM')
+      : mins < 540 ? t('js.closedEarly', 'Closed · opens 9 AM today')
+        : day === 'Sat' ? t('js.closedSat', 'Closed · opens Mon 9 AM') : t('js.closedNight', 'Closed · opens 9 AM tomorrow');
   $$('[data-open-status]').forEach((el) => { el.textContent = text; el.dataset.state = open ? 'open' : 'closed'; });
   $$('[data-open-dot]').forEach((el) => { el.dataset.state = open ? 'open' : 'closed'; });
 }
@@ -124,15 +141,27 @@ updateOpenStatus(); setInterval(updateOpenStatus, 60000);
 /* ---------- WhatsApp + quote links ---------- */
 $$('[data-wa]').forEach((a) => { a.href = waLink(a.dataset.wa); });
 $$('[data-ask]').forEach((a) => { a.href = waLink(`Hello Shree Radhe Steel, please share availability for: ${a.dataset.ask}.\nGrade: \nSize: \nQuantity: \nDelivery location: `); });
-const productSelect = $('#f-product');
-function preselectQuote({ product, grade, form } = {}) {
-  if (product) { const o = [...productSelect.options].find((x) => x.value === product || x.text === product); if (o) productSelect.value = o.value; }
-  if (grade !== undefined) $('#f-grade').value = grade;
-  if (form) { const r = $(`input[name="form_type"][value="${form}"]`); if (r) r.checked = true; }
-  productSelect.dispatchEvent(new Event('change', { bubbles: true }));
-  setTimeout(() => $('#f-name').focus({ preventScroll: true }), reduced ? 0 : 1300);
-}
-$$('[data-quote]').forEach((a) => a.addEventListener('click', () => preselectQuote({ product: a.dataset.quote })));
+// Share: opens WhatsApp's own contact picker with the business details filled in
+$$('[data-share]').forEach((a) => {
+  const site = document.querySelector('link[rel="canonical"]')?.href || location.href.split(/[?#]/)[0];
+  a.href = `https://wa.me/?text=${encodeURIComponent(`Shree Radhe Steel Industries, New Delhi\nAlloy steel plates, flats, round and square bars, blocks\nCall / WhatsApp: ${BUSINESS.phoneDisplay}\n${site}`)}`;
+});
+/* ---------- Copy GSTIN ---------- */
+$$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(b.dataset.copy);
+    b.classList.add('is-copied'); b.textContent = '✓';
+    setTimeout(() => { b.classList.remove('is-copied'); b.__shown = undefined; b.innerHTML = ''; applyLang(); }, 1600);
+  } catch { /* clipboard blocked: the number is visible to select */ }
+}));
+
+/* ---------- Family photographs: shown only once the files exist ---------- */
+$$('[data-photo]').forEach((fig) => {
+  const img = new Image();
+  img.decoding = 'async'; img.alt = fig.dataset.alt || '';
+  img.onload = () => { fig.prepend(img); fig.classList.add('has-photo'); };
+  img.src = fig.dataset.photo;
+});
 
 /* ---------- Reveals + counters ---------- */
 const revealIO = new IntersectionObserver((entries) => entries.forEach((en) => {
@@ -309,7 +338,7 @@ function finishLoading() {
   setLoad(1);
   setTimeout(() => { loader.classList.add('is-done'); heroIntro(); }, 250);
 }
-setTimeout(finishLoading, 6000); // never block the page
+setTimeout(finishLoading, 3500); // never keep a buyer waiting: the yard fades in behind the page when it is ready
 
 function canUse3D() {
   if (reduced) return false;
@@ -367,10 +396,9 @@ if (gsap && ST && !reduced) {
 
   // Statement fills word by word
   $$('[data-fill]').forEach((el) => {
-    const w = $$('.w', el);
     ST.create({
       trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: true,
-      onUpdate: (s) => { const n = Math.round(s.progress * w.length); w.forEach((x, i) => x.classList.toggle('is-on', i < n)); },
+      onUpdate: (s) => { const ws = $$('.w', el); const n = Math.round(s.progress * ws.length); ws.forEach((x, i) => x.classList.toggle('is-on', i < n)); },
     });
   });
 
@@ -404,7 +432,12 @@ addEventListener('load', () => ST?.refresh());
 /* =========================================================
    CATALOGUE: grade studio, compare, products, enquiry list
    ========================================================= */
-const catalog = initCatalog({ waLink, scrollToEl, lenis, reduced, canUse3D, BUSINESS });
+const catalog = initCatalog({
+  waLink, scrollToEl, lenis, reduced, canUse3D, BUSINESS,
+  onListChange: () => document.dispatchEvent(new Event('srs:list')),
+  onListToForm: () => setTimeout(() => $('#f-grade')?.focus({ preventScroll: true }), reduced ? 0 : 1300),
+});
+initWeight({ waLink, addItem: catalog.addItem, reduced });
 
 /* =========================================================
    MARIGOLD PETALS (why section): a few petals drift down, as at a temple doorway.
@@ -530,7 +563,9 @@ const HOME = ['New Delhi', 28.61, 77.21];
 })();
 
 /* =========================================================
-   QUOTATION FORM
+   QUOTATION FORM: three steps, a live enquiry slip, a draft kept on this device (requirement only,
+   never name or phone), a reference number for every enquiry, and WhatsApp / email fallbacks.
+   Without JavaScript the same form shows all three steps at once and posts normally.
    ========================================================= */
 const form = $('[data-quote-form]');
 const statusBox = $('[data-form-status]');
@@ -538,11 +573,37 @@ const submitBtn = $('[data-submit]');
 const fileInput = $('#f-file');
 const MAX_FILE = 7 * 1024 * 1024; // Netlify caps the whole request at 8 MB
 const ALLOWED_EXT = ['pdf', 'png', 'jpg', 'jpeg', 'webp', 'dwg', 'dxf', 'xls', 'xlsx', 'doc', 'docx', 'csv'];
+const DRAFT_KEY = 'srs-quote-draft-v1';
+const DRAFT_FIELDS = ['grade', 'size', 'quantity', 'quantity_unit', 'delivery_location', 'message', 'product', 'form_type', 'cutting', 'mtc', 'delivery_mode', 'needed_by'];
 const host = location.hostname;
 const FORM_MODE = ['localhost', '127.0.0.1', '[::1]', ''].includes(host) || host.endsWith('.localhost') || location.protocol === 'file:' ? 'local'
   : STATIC_HOSTS.some((h) => host === h || host.endsWith(`.${h}`)) ? 'fallback' : 'netlify';
+const SIZE_HINT = { Round: 'e.g. Ø 60 mm × 3000 mm', Square: 'e.g. 50 × 50 mm × 3000 mm', Flat: 'e.g. 25 × 100 mm × 3000 mm', Plate: 'e.g. 20 mm thick × 1250 × 2500 mm', Block: 'e.g. 100 × 300 × 400 mm', Other: 'Thickness or diameter × width × length' };
 
-{ const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); $('#f-date').min = d.toISOString().slice(0, 10); }
+// Put a translated element back to the current language after we have written into it
+function refreshT(el) { el.__shown = undefined; el.innerHTML = ''; applyLang(); }
+const val = (name) => {
+  const el = form.elements[name];
+  if (!el) return '';
+  if (el instanceof RadioNodeList) return el.value || '';
+  return (el.value || '').trim();
+};
+const checkedRadio = (name) => form.querySelector(`input[name="${name}"]:checked`);
+const radioText = (name) => checkedRadio(name)?.closest('label')?.querySelector('b, span')?.textContent.trim() || '';
+
+/* ---- reference number: SRS-YYMMDD-XXXX, made in the browser so it can be quoted on the phone ---- */
+function newRef() {
+  const d = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', year: '2-digit', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+  const g = (t) => d.find((p) => p.type === t).value;
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r = new Uint8Array(4); crypto.getRandomValues(r);
+  return `SRS-${g('year')}${g('month')}${g('day')}-${[...r].map((x) => abc[x % abc.length]).join('')}`;
+}
+let ref = newRef();
+const refField = $('[data-ref-field]');
+function showRef() { refField.value = ref; $$('[data-slip-ref]').forEach((el) => { el.textContent = ref; }); }
+showRef();
+
+/* ---- validation helpers ---- */
 function normalisePhone(v) {
   const d = v.replace(/\D/g, '');
   if (d.length === 10) return d;
@@ -550,104 +611,284 @@ function normalisePhone(v) {
   if (d.length === 11 && d.startsWith('0')) return d.slice(1);
   return null;
 }
+function validGSTIN(v) {
+  const s = v.toUpperCase();
+  if (!/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(s)) return false;
+  const c = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'; let sum = 0;
+  for (let i = 0; i < 14; i++) { const p = c.indexOf(s[i]) * (i % 2 ? 2 : 1); sum += Math.floor(p / 36) + (p % 36); }
+  return c[(36 - (sum % 36)) % 36] === s[14];
+}
 function setError(input, msg) {
   const field = input.closest('.field'); const err = field.querySelector('.field__error');
-  field.classList.toggle('has-error', !!msg); input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-  if (err) { err.textContent = msg || ''; if (err.id) input.setAttribute('aria-describedby', err.id); }
+  field.classList.toggle('has-error', !!msg);
+  if (input.matches('[role="radiogroup"]')) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  else input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  if (err) err.textContent = msg || '';
 }
-function validate() {
+const productGroup = $('[data-product-choice]');
+const waSame = $('[data-wa-same]');
+function validateStep(n) {
   const errors = [];
-  const name = $('#f-name'), phone = $('#f-phone'), wa = $('#f-wa'), email = $('#f-email');
   const check = (input, msg) => { setError(input, msg); if (msg) errors.push(input); };
-  check(name, name.value.trim().length < 2 ? 'Please enter your name.' : '');
-  check(phone, !phone.value.trim() ? 'Please enter a phone number so we can reply.' : !normalisePhone(phone.value) ? 'Enter a 10-digit Indian mobile or landline number.' : '');
-  check(wa, wa.value.trim() && !normalisePhone(wa.value) ? 'Enter a valid 10-digit WhatsApp number, or leave blank.' : '');
-  check(email, email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()) ? 'That email address looks incomplete.' : '');
-  check(productSelect, !productSelect.value ? 'Choose a product, or “Other / not sure”.' : '');
-  const f = fileInput.files[0]; let fm = '';
-  if (f) {
-    const ext = f.name.split('.').pop().toLowerCase();
-    if (!ALLOWED_EXT.includes(ext)) fm = 'Please upload a PDF, image, DWG/DXF, Excel or Word file.';
-    else if (f.size > MAX_FILE) fm = `This file is ${(f.size / 1048576).toFixed(1)} MB. The limit is 7 MB. Send larger drawings on WhatsApp or by email.`;
+  if (n === 1) check(productGroup, !checkedRadio('product') && !catalog.count ? t('e.product', 'Choose a product, or “Other / not sure”.') : '');
+  if (n === 2) {
+    const f = fileInput.files[0]; let fm = '';
+    if (f) {
+      const ext = f.name.split('.').pop().toLowerCase();
+      if (!ALLOWED_EXT.includes(ext)) fm = t('e.fileType', 'Please upload a PDF, image, DWG/DXF, Excel or Word file.');
+      else if (f.size > MAX_FILE) fm = t('e.fileBig', 'This file is {mb} MB. The limit is 7 MB. Send larger drawings on WhatsApp or by email.', { mb: (f.size / 1048576).toFixed(1) });
+    }
+    check(fileInput, fm);
   }
-  check(fileInput, fm);
+  if (n === 3) {
+    const name = $('#f-name'), phone = $('#f-phone'), wa = $('#f-wa'), email = $('#f-email'), gst = $('#f-gst');
+    check(name, name.value.trim().length < 2 ? t('e.name', 'Please enter your name.') : '');
+    check(phone, !phone.value.trim() ? t('e.phone', 'Please enter a phone number so we can reply.') : !normalisePhone(phone.value) ? t('e.phoneBad', 'Enter a 10-digit Indian mobile or landline number.') : '');
+    check(wa, !waSame.checked && wa.value.trim() && !normalisePhone(wa.value) ? t('e.wa', 'Enter a valid 10-digit WhatsApp number, or leave blank.') : '');
+    check(email, email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()) ? t('e.email', 'That email address looks incomplete.') : '');
+    check(gst, gst.value.trim() && !validGSTIN(gst.value.trim()) ? t('e.gst', 'A GSTIN has 15 characters, like 07ABCDE1234F1Z5. Please check it, or leave it blank.') : '');
+  }
   return errors;
 }
-let attempted = false;
-form.addEventListener('input', () => { if (attempted) validate(); });
-form.addEventListener('change', () => { if (attempted) validate(); });
-const fileWrap = fileInput.closest('.file'); const fileName = $('[data-file-name]');
-fileInput.addEventListener('change', () => {
-  const f = fileInput.files[0]; fileWrap.classList.toggle('has-file', !!f);
-  fileName.textContent = f ? `${f.name} · ${(f.size / 1048576).toFixed(1)} MB` : 'Choose a file or drop it here';
-});
-['dragenter', 'dragover'].forEach((t) => fileWrap.addEventListener(t, () => fileWrap.classList.add('is-drag')));
-['dragleave', 'drop'].forEach((t) => fileWrap.addEventListener(t, () => fileWrap.classList.remove('is-drag')));
+const focusTarget = (el) => (el.matches('[role="radiogroup"]') ? el.querySelector('input') : el);
 
+/* ---- steps ---- */
+const stepSets = $$('[data-qstep]', form);
+const stepTabs = $$('[data-qstep-tab]', form);
+let step = 1;
+const attempted = new Set();
+form.classList.add('is-stepped');
+function goStep(n, { focus = true } = {}) {
+  step = n;
+  stepSets.forEach((fs) => { fs.hidden = Number(fs.dataset.qstep) !== n; });
+  stepTabs.forEach((li) => {
+    const k = Number(li.dataset.qstepTab);
+    if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    li.classList.toggle('is-done', k < n);
+  });
+  $('[data-qbar]').style.transform = `scaleX(${(n - 1) / 2})`;
+  renderSlip();
+  if (focus) {
+    const top = form.getBoundingClientRect().top;
+    if (top < 70 || top > innerHeight * 0.6) { if (lenis) lenis.scrollTo(form, { offset: -96, duration: 0.9 }); else form.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
+    const first = stepSets[n - 1].querySelector('.qstep__legend');
+    first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true });
+  }
+  ST?.refresh();
+}
+goStep(1, { focus: false });
+form.addEventListener('click', (e) => {
+  if (e.target.closest('[data-qnext]')) {
+    attempted.add(step);
+    const errs = validateStep(step);
+    if (errs.length) { focusTarget(errs[0]).focus(); return; }
+    goStep(step + 1);
+  } else if (e.target.closest('[data-qback]')) goStep(step - 1);
+});
+stepTabs.forEach((li) => li.addEventListener('click', () => { const k = Number(li.dataset.qstepTab); if (k < step) goStep(k); }));
+
+/* ---- smart helpers ---- */
+const sizeInput = $('[data-size]');
+let autoForm = null; // the section chip we chose for the visitor (so we don't override their own pick)
+function syncSizeHint() { const ft = checkedRadio('form_type')?.value; sizeInput.placeholder = SIZE_HINT[ft] || 'e.g. Ø 60 mm × 3000 mm'; }
+form.addEventListener('change', (e) => {
+  if (e.target.name === 'product') {
+    const hint = e.target.dataset.formHint; const cur = checkedRadio('form_type');
+    if (hint && (!cur || cur === autoForm)) { autoForm = form.querySelector(`input[name="form_type"][value="${hint}"]`); autoForm.checked = true; }
+  }
+  if (e.target.name === 'form_type' && e.target !== autoForm) autoForm = null;
+  if (e.target.name === 'form_type' || e.target.name === 'product') syncSizeHint();
+});
+$$('[data-grade-pick]').forEach((b) => b.addEventListener('click', () => { const g = $('#f-grade'); g.value = b.dataset.gradePick; g.dispatchEvent(new Event('input', { bubbles: true })); }));
+$('[data-gst]').addEventListener('input', (e) => { const p = e.target.selectionStart; e.target.value = e.target.value.toUpperCase().replace(/\s/g, ''); e.target.setSelectionRange(p, p); });
+waSame.addEventListener('change', () => { $('[data-wa-field]').hidden = waSame.checked; if (!waSame.checked) $('#f-wa').focus(); });
+
+const fileWrap = fileInput.closest('.file'); const fileName = $('[data-file-name]');
+function syncFileName() {
+  const f = fileInput.files[0]; fileWrap.classList.toggle('has-file', !!f);
+  if (f) fileName.textContent = `${f.name} · ${(f.size / 1048576).toFixed(1)} MB`;
+  else refreshT(fileName);
+}
+fileInput.addEventListener('change', syncFileName);
+['dragenter', 'dragover'].forEach((ty) => fileWrap.addEventListener(ty, () => fileWrap.classList.add('is-drag')));
+['dragleave', 'drop'].forEach((ty) => fileWrap.addEventListener(ty, () => fileWrap.classList.remove('is-drag')));
+
+/* ---- add another item: the current material goes into the enquiry list and the fields clear ---- */
+$('[data-add-item]').addEventListener('click', () => {
+  const p = checkedRadio('product');
+  if (!p) { attempted.add(1); setError(productGroup, t('s.needProduct', 'Choose a product first.')); focusTarget(productGroup).focus(); return; }
+  const ft = checkedRadio('form_type')?.value;
+  const qty = val('quantity');
+  const product = ft && !p.value.toLowerCase().includes(ft.toLowerCase()) ? `${p.value} (${ft})` : p.value;
+  catalog.addItem({ product, grade: val('grade'), size: val('size'), qty: qty ? `${qty} ${val('quantity_unit')}` : '' }, product);
+  [...form.querySelectorAll('input[name="product"], input[name="form_type"]')].forEach((r) => { r.checked = false; });
+  ['grade', 'size', 'quantity'].forEach((n) => { form.elements[n].value = ''; });
+  autoForm = null; syncSizeHint(); setError(productGroup, ''); saveDraft(); renderSlip();
+  focusTarget(productGroup).focus({ preventScroll: true });
+});
+
+/* ---- live slip ---- */
+function slipRows() {
+  const qty = val('quantity');
+  const phone = normalisePhone(val('phone'));
+  const rows = [
+    [t('r.material', 'Material'), checkedRadio('product')?.value || ''],
+    [t('r.grade', 'Grade'), val('grade')],
+    [t('r.section', 'Section'), radioText('form_type')],
+    [t('r.size', 'Size'), val('size')],
+    [t('r.qty', 'Quantity'), qty ? `${qty} ${val('quantity_unit')}` : ''],
+    [t('r.cut', 'Cutting'), radioText('cutting')],
+    [t('r.mtc', 'Mill certificate'), radioText('mtc')],
+    [t('r.list', 'From your list'), catalog.count ? catalog.listLines() : ''],
+    [t('r.mode', 'Delivery'), radioText('delivery_mode')],
+    [t('r.where', 'Where'), val('delivery_location')],
+    [t('r.when', 'Needed'), radioText('needed_by')],
+    [t('r.file', 'Drawing'), fileInput.files[0]?.name || ''],
+    [t('r.from', 'From'), [val('name'), val('company')].filter(Boolean).join(', ')],
+    [t('r.reply', 'Reply'), phone ? [radioText('reply_via'), `+91 ${phone.replace(/(\d{5})(\d{5})/, '$1 $2')}`].filter(Boolean).join(' · ') : ''],
+  ];
+  return rows.filter((r) => (Array.isArray(r[1]) ? r[1].length : r[1]));
+}
+function renderSlip() {
+  const rows = slipRows();
+  $$('[data-slip-rows]').forEach((dl) => {
+    dl.replaceChildren(...rows.map(([k, v]) => {
+      const d = document.createElement('div'); const dt = document.createElement('dt'); const dd = document.createElement('dd');
+      dt.textContent = k;
+      if (Array.isArray(v)) { const ol = document.createElement('ol'); v.forEach((l) => { const li = document.createElement('li'); li.textContent = l.replace(/^\d+\.\s*/, ''); ol.append(li); }); dd.append(ol); } else dd.textContent = v;
+      d.append(dt, dd); return d;
+    }));
+  });
+  $$('[data-slip]').forEach((s) => s.classList.toggle('has-rows', rows.length > 0));
+  $$('[data-slip-empty]').forEach((p) => { p.hidden = rows.length > 0; });
+}
+
+/* ---- draft (requirement only; never name, phone, email or GSTIN) ---- */
+const draftNote = $('[data-draft-note]');
+let draftTimer = 0;
+function saveDraft() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    const d = {}; DRAFT_FIELDS.forEach((n) => { const v = val(n); if (v) d[n] = v; });
+    const any = Object.keys(d).some((k) => k !== 'quantity_unit');
+    try { if (any) localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); else localStorage.removeItem(DRAFT_KEY); draftNote.hidden = !any; } catch { /* storage blocked */ }
+  }, 400);
+}
+(function restoreDraft() {
+  let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch { d = null; }
+  if (!d || typeof d !== 'object') return;
+  DRAFT_FIELDS.forEach((n) => {
+    if (typeof d[n] !== 'string') return;
+    const el = form.elements[n]; if (!el) return;
+    if (el instanceof RadioNodeList) { const r = [...el].find((x) => x.value === d[n]); if (r) r.checked = true; } else el.value = d[n].slice(0, 2000);
+  });
+  syncSizeHint(); draftNote.hidden = false;
+}());
+function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch { /* storage blocked */ } draftNote.hidden = true; }
+
+form.addEventListener('input', () => { saveDraft(); renderSlip(); if (attempted.has(step)) validateStep(step); });
+form.addEventListener('change', () => { saveDraft(); renderSlip(); if (attempted.has(step)) validateStep(step); });
+document.addEventListener('srs:list', renderSlip);
+renderSlip();
+
+/* ---- messages for WhatsApp / email ---- */
 function enquiryLines() {
-  const v = (id) => ($(id)?.value || '').trim();
-  const ft = form.querySelector('input[name="form_type"]:checked')?.value || '';
-  const lines = [
-    ['Name', v('#f-name')], ['Company', v('#f-company')], ['Phone', v('#f-phone')], ['City / state', v('#f-city')],
-    ['Product', v('#f-product')], ['Grade / spec', v('#f-grade')], ['Form', ft], ['Size', v('#f-size')], ['Quantity', v('#f-qty')],
-    ['Delivery location', v('#f-loc')], ['Required by', v('#f-date')], ['Message', v('#f-msg')],
+  // English labels for the business, whatever language the visitor uses
+  const qty = val('quantity');
+  const en = [
+    ['Reference', ref], ['Name', val('name')], ['Company', val('company')], ['Phone', val('phone')], ['GSTIN', val('buyer_gstin')],
+    ['Product', checkedRadio('product')?.value || ''], ['Grade / spec', val('grade')], ['Section', checkedRadio('form_type')?.value || ''],
+    ['Size', val('size')], ['Quantity', qty ? `${qty} ${val('quantity_unit')}` : ''], ['Cutting', checkedRadio('cutting')?.value || ''], ['Mill certificate', checkedRadio('mtc')?.value || ''],
+    ['Delivery', checkedRadio('delivery_mode')?.value || ''], ['Delivery location', val('delivery_location')], ['Needed', checkedRadio('needed_by')?.value || ''],
+    ['Message', val('message')],
   ].filter((l) => l[1]).map((l) => `${l[0]}: ${l[1]}`);
-  if (catalog.count) lines.push('', 'Enquiry list:', ...catalog.listLines());
-  if (fileInput.files[0]) lines.push('', 'I will share my drawing / specification in this chat.');
-  return lines;
+  if (catalog.count) en.push('', 'Items:', ...catalog.listLines());
+  if (fileInput.files[0]) en.push('', 'I will share my drawing / specification in this chat.');
+  return en;
 }
 const composeWhatsApp = () => waLink(['Hello Shree Radhe Steel, I would like a quotation.', '', ...enquiryLines()].join('\n'));
-const composeEmail = () => `mailto:${BUSINESS.email}?subject=${encodeURIComponent('Steel enquiry from website')}&body=${encodeURIComponent(['Hello Shree Radhe Steel,', '', 'I would like a quotation.', '', ...enquiryLines()].join('\n'))}`;
+const composeEmail = () => `mailto:${BUSINESS.email}?subject=${encodeURIComponent(`Steel enquiry ${ref}`)}&body=${encodeURIComponent(['Hello Shree Radhe Steel,', '', 'I would like a quotation.', '', ...enquiryLines()].join('\n'))}`;
 $('[data-wa-from-form]').addEventListener('click', (e) => { e.preventDefault(); window.open(composeWhatsApp(), '_blank', 'noopener'); });
 
-function showStatus(type, title, body, fallback = false) {
-  statusBox.hidden = false; statusBox.dataset.type = type; statusBox.innerHTML = '';
+/* ---- status box ---- */
+function showStatus(type, title, body, actions = []) {
+  statusBox.hidden = false; statusBox.dataset.type = type; statusBox.replaceChildren();
   const h = document.createElement('h3'); h.textContent = title;
   const p = document.createElement('p'); p.textContent = body;
   statusBox.append(h, p);
-  if (fallback) {
-    const wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:6px';
-    const mk = (cls, href, text, blank) => { const a = document.createElement('a'); a.className = `btn ${cls} btn--sm`; a.href = href; a.textContent = text; if (blank) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
-    wrap.append(mk('btn--wa', composeWhatsApp(), 'Send on WhatsApp', true), mk('btn--line', composeEmail(), 'Send by email'), mk('btn--line', `tel:${BUSINESS.phoneTel}`, `Call ${BUSINESS.phoneDisplay}`));
+  if (actions.length) {
+    const wrap = document.createElement('div'); wrap.className = 'status__actions';
+    actions.forEach(({ cls, href, text, blank, onClick }) => {
+      const a = document.createElement(href ? 'a' : 'button'); a.className = `btn ${cls} btn--sm`; a.textContent = text;
+      if (href) { a.href = href; if (blank) { a.target = '_blank'; a.rel = 'noopener'; } } else { a.type = 'button'; a.addEventListener('click', onClick); }
+      wrap.append(a);
+    });
     statusBox.append(wrap);
   }
   statusBox.focus({ preventScroll: true });
   if (lenis) lenis.scrollTo(statusBox, { offset: -innerHeight / 3 }); else statusBox.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
 }
-function setBusy(b) { submitBtn.setAttribute('aria-busy', String(b)); submitBtn.disabled = b; $('[data-submit-label]').textContent = b ? 'Sending…' : 'Submit enquiry'; }
+const fallbackActions = () => [
+  { cls: 'btn--wa', href: composeWhatsApp(), text: t('s.sendWa', 'Send on WhatsApp'), blank: true },
+  { cls: 'btn--line', href: composeEmail(), text: t('s.sendMail', 'Send by email') },
+  { cls: 'btn--line', href: `tel:${BUSINESS.phoneTel}`, text: `${t('s.callUs', 'Call')} ${BUSINESS.phoneDisplay}` },
+];
+function setBusy(b) {
+  submitBtn.setAttribute('aria-busy', String(b)); submitBtn.disabled = b;
+  const l = $('[data-submit-label]'); if (b) l.textContent = t('s.sending', 'Sending…'); else refreshT(l);
+}
+
+function startOver() {
+  form.reset(); syncFileName(); attempted.clear(); clearDraft(); autoForm = null;
+  ref = newRef(); showRef();
+  $('[data-wa-field]').hidden = true;
+  form.classList.remove('is-sent'); $$('[data-slip]').forEach((s) => s.classList.remove('is-stamped'));
+  statusBox.hidden = true; goStep(1);
+}
 
 form.addEventListener('submit', async (e) => {
-  e.preventDefault(); attempted = true;
-  const errors = validate();
-  if (errors.length) {
-    showStatus('error', 'Please check the highlighted fields', `${errors.length === 1 ? 'One field needs' : `${errors.length} fields need`} attention before we can send your enquiry.`);
-    errors[0].focus(); return;
+  e.preventDefault();
+  for (const n of [1, 2, 3]) {
+    attempted.add(n);
+    const errs = validateStep(n);
+    if (errs.length) {
+      if (step !== n) goStep(n, { focus: false });
+      showStatus('error', t('s.checkTitle', 'Please check the highlighted fields'), errs.length === 1 ? t('s.checkOne', 'One field needs attention before we can send your enquiry.') : t('s.checkMany', '{n} fields need attention before we can send your enquiry.', { n: errs.length }));
+      focusTarget(errs[0]).focus(); return;
+    }
   }
-  if (form.company_website.value) { form.reset(); showStatus('success', 'Enquiry received', 'Thank you. We will be in touch.'); return; }
-  const name = $('#f-name').value.trim().split(' ')[0];
-  const phone = normalisePhone($('#f-phone').value);
+  if (form.company_website.value) { startOver(); return; }
+  const name = val('name').split(' ')[0];
+  const phone = normalisePhone(val('phone'));
   if (FORM_MODE !== 'netlify') {
-    showStatus('info', FORM_MODE === 'local' ? 'Preview mode: enquiry not sent' : 'Send your enquiry in one tap',
-      FORM_MODE === 'local'
-        ? 'This local copy isn\'t connected to the enquiry inbox. You can still send it on WhatsApp or by email now.'
-        : 'This preview site isn\'t connected to the enquiry inbox yet. Your details are ready to send on WhatsApp or by email, with nothing to retype.', true);
+    showStatus('info', FORM_MODE === 'local' ? t('s.localTitle', 'Preview mode: enquiry not sent') : t('s.fbTitle', 'Send your enquiry in one tap'),
+      FORM_MODE === 'local' ? t('s.localBody', 'This local copy isn\'t connected to the enquiry inbox. You can still send it on WhatsApp or by email now.')
+        : t('s.fbBody', 'This preview site isn\'t connected to the enquiry inbox yet. Your details are ready to send on WhatsApp or by email, with nothing to retype.'), fallbackActions());
     return;
   }
   setBusy(true);
-  // inbox subject: what is wanted and by whom, so enquiries can be scanned at a glance
-  const subj = [$('#f-product').value, $('#f-grade').value.trim()].filter(Boolean).join(' · ');
-  form.subject.value = `Steel enquiry: ${subj || 'website'} from ${$('#f-name').value.trim()}`.slice(0, 140);
+  // Inbox subject: reference, what is wanted and by whom, so enquiries can be scanned at a glance
+  const what = [checkedRadio('product')?.value || (catalog.count ? `${catalog.count} item list` : ''), val('grade')].filter(Boolean).join(' · ');
+  form.subject.value = `${ref}: ${what || 'Steel enquiry'} from ${val('name')}`.slice(0, 140);
+  $('[data-lang-field]').value = getLang() === 'hg' ? 'Hinglish' : 'English';
+  if (waSame.checked) $('#f-wa').value = 'Same as phone';
   const data = new FormData(form);
   if (!fileInput.files[0]) data.delete('attachment'); // never send an empty file part
   const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 40000); // uploads may take up to 30 s
   try {
     const res = await fetch('/', { method: 'POST', body: data, signal: ctrl.signal, headers: { Accept: 'text/html' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    form.reset(); fileInput.dispatchEvent(new Event('change')); attempted = false;
-    showStatus('success', `Enquiry received. Thank you, ${name}.`, `We'll reply on ${phone.replace(/(\d{5})(\d{5})/, '$1 $2')} during business hours (Mon–Sat, 9 AM–9 PM). If it's urgent, call ${BUSINESS.phoneDisplay}.`);
+    const sentRef = ref; const waAgain = waLink(`Hello Shree Radhe Steel, I have sent enquiry ${sentRef} from your website.`);
+    clearDraft(); form.classList.add('is-sent');
+    $$('[data-slip]').forEach((s) => s.classList.add('is-stamped')); $$('[data-slip-stampref]').forEach((el) => { el.textContent = sentRef; });
+    showStatus('success', t('s.okTitle', 'Enquiry received. Thank you, {name}.', { name }),
+      t('s.okBody', 'Your reference is {ref}. We\'ll reply on {phone} during business hours (Mon–Sat, 9 AM–9 PM). If it\'s urgent, call {call}.', { ref: sentRef, phone: phone.replace(/(\d{5})(\d{5})/, '$1 $2'), call: BUSINESS.phoneDisplay }),
+      [{ cls: 'btn--wa', href: waAgain, text: t('s.okWa', 'Also send on WhatsApp'), blank: true }, { cls: 'btn--line', text: t('s.another', 'New enquiry'), onClick: startOver }]);
   } catch {
-    showStatus('error', 'Your enquiry couldn\'t be sent', 'This may be a connection problem. Your details are still in the form, so you can try again, or send the same requirement on WhatsApp in one tap.', true);
+    if (waSame.checked) $('#f-wa').value = '';
+    showStatus('error', t('s.failTitle', 'Your enquiry couldn\'t be sent'), t('s.failBody', 'This may be a connection problem. Your details are still in the form, so you can try again, or send the same requirement on WhatsApp in one tap.'), fallbackActions());
   } finally { clearTimeout(timer); setBusy(false); }
 });
+document.addEventListener('srs:lang', () => { renderSlip(); attempted.forEach((n) => { if (n === step) validateStep(n); }); if (fileInput.files[0]) syncFileName(); });
 
 $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });

@@ -158,7 +158,7 @@ export function initStudio({ canvas }) {
       return g;
     };
     const makers = {
-      'alloy-plates': () => F.plateStack(bright, { w: 2.6, d: 1.9, ts: [0.3, 0.22, 0.16, 0.12] }),
+      'alloy-plates': () => F.plateStack([F.steelMaterial({ color: 0x79818a, roughness: 0.62, envIntensity: 0.4 }), F.millScaleMaterial(0x7a828b, { repeat: [2, 2] })], { w: 2.9, d: 2.0, ts: [0.28, 0.2, 0.15, 0.1] }),
       'steel-plates': () => F.plateStack(scaleM, { w: 2.8, d: 2.0, ts: [0.08, 0.06, 0.1, 0.05, 0.08, 0.12, 0.06] }),
       flats: () => F.flatsBundle(blueM, { w: 0.62, t: 0.1, L: 4.0, cols: 3, rows: 5 }),
       rounds: () => { const g = F.roundBundle(bright, { r: 0.24, L: 4.2 }); g.position.y = g.userData.h; return g; },
