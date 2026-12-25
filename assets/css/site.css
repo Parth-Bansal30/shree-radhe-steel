@@ -1064,7 +1064,7 @@ dialog.drawer[open] { display: flex; flex-direction: column; animation: drawerIn
 .mapbox__ph p { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--dim); }
 .mapbox__card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 12px 10px 8px 12px; }
 .mapbox__card b { display: block; font: 600 1rem var(--ff-display); }
-.mapbox__card span { font-size: 0.86rem; color: var(--muted); }
+.mapbox__card b + span { font-size: 0.86rem; color: var(--muted); }
 .mapbox__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* night sections */
