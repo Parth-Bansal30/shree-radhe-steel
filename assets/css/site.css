@@ -1130,11 +1130,6 @@ dialog.sheet { background: linear-gradient(180deg, #0f2b31, #081b20); }
 }
 .tile .tile__num { font-size: clamp(5rem, 11vw, 9.5rem); color: transparent; }
 .tile .tile__numlabel { font-size: 0.72rem; color: var(--sun); }
-/* The Google place card (top-left of the embed) shows the listing's PIN code, which is not yet confirmed.
-   Crop it out; the map, pin and Google's attribution stay visible. Remove once the listing is verified. */
-.mapbox__frame { --crop: 150px; }
-.mapbox__frame iframe { top: calc(-1 * var(--crop)); height: calc(100% + var(--crop)); }
-
 /* =========================================================
    v4 — language switch, quotation desk, family photos, GSTIN
    ========================================================= */

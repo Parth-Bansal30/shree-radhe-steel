@@ -853,10 +853,8 @@
         </div>
         <div class="glass mapbox">
           <!-- Live map: loads from Google only when the visitor nears this section. No API key.
-               It pins coordinates (taken from the Google listing, Nov 2026) rather than the listing itself, because the
-               listing is marked "Temporarily closed". The place card is
-               cropped out in CSS (.mapbox__frame --crop). VERIFY: once the Google Business Profile is corrected, set --crop: 0. -->
-          <div class="mapbox__frame" data-map-frame data-src="https://www.google.com/maps?q=28.6541591,77.099517&amp;z=16&amp;output=embed">
+               It shows the business's own Google listing by its permanent ID (cid), so the card keeps up with the profile. -->
+          <div class="mapbox__frame" data-map-frame data-src="https://www.google.com/maps?cid=2015495129824788081&amp;z=16&amp;output=embed">
             <div class="mapbox__ph">
               <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c8 0 14 6 14 14 0 10-14 26-14 26S10 28 10 18c0-8 6-14 14-14Z" fill="none" stroke="#9a4f04" stroke-width="1.6"/><circle cx="24" cy="18" r="5" fill="#f4a62a"/></svg>
               <p class="mono" data-t="c.loading">Loading map</p>
